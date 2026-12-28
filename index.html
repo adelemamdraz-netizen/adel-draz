@@ -1,0 +1,4491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C3249" />
+  <meta name="description" content="Adel Draz Hub — المنصة التعليمية للدكتور عادل دراز. منصة جامعية متعددة المواد للمحاضرات، الملخصات والملفات، الاختبارات التفاعلية، وأرشيف الامتحانات السابقة." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Adel Draz Hub" />
+  <title>Adel Draz Hub | المنصة التعليمية — د. عادل دراز</title>
+  <link rel="icon" type="image/png" href="./assets/logo-dr-adel-draz.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      --capri: #0C3249;
+      --capri-deep: #072233;
+      --capri-soft: #164866;
+      --red: #C11720;
+      --red-dark: #9D1118;
+      --blue: #679CBC;
+      --blue-soft: rgba(103, 156, 188, 0.14);
+      --blue-border: rgba(103, 156, 188, 0.36);
+      --butter: #FFF1D6;
+      --butter-light: #FFF8EA;
+      --butter-warm: #F9E5BF;
+      --surface: #FFFFFF;
+      --text: #0C3249;
+      --muted: #4A6678;
+      --border: rgba(12, 50, 73, 0.14);
+      --border-strong: rgba(12, 50, 73, 0.24);
+      --shadow-sm: 0 2px 10px rgba(12, 50, 73, 0.06);
+      --shadow-md: 0 10px 28px rgba(12, 50, 73, 0.10);
+      --shadow-lg: 0 22px 54px rgba(12, 50, 73, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-sans: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--butter);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(960px 540px at 100% 0%, rgba(103, 156, 188, 0.14), transparent 62%),
+        radial-gradient(760px 460px at 0% 100%, rgba(193, 23, 32, 0.05), transparent 60%),
+        linear-gradient(180deg, var(--butter-light) 0%, var(--butter) 100%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :is(button, a, input, select, textarea):focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* ========= Header ========= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--capri) 0%, var(--capri-deep) 100%);
+      color: var(--butter);
+      border-bottom: 3px solid var(--red);
+      box-shadow: 0 6px 22px rgba(7, 34, 51, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .brand-logo-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #FFF4DC;
+      border: 2px solid var(--blue);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      color: var(--butter);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: #B9D6E6;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 241, 214, 0.10);
+      border: 1px solid rgba(103, 156, 188, 0.35);
+      max-width: 100%;
+    }
+
+    .user-email {
+      font-size: 0.82rem;
+      color: var(--butter);
+      direction: ltr;
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-admin {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .badge-student {
+      background: var(--blue);
+      color: var(--capri-deep);
+    }
+
+    /* ========= Buttons ========= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      line-height: 1.3;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--capri);
+      color: var(--butter);
+      box-shadow: 0 3px 10px rgba(12, 50, 73, 0.18);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--capri-soft);
+      box-shadow: 0 6px 16px rgba(12, 50, 73, 0.22);
+    }
+
+    .btn-accent {
+      background: var(--blue);
+      color: var(--capri-deep);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #588eaf;
+      color: #FFFFFF;
+    }
+
+    .btn-header {
+      background: rgba(255, 241, 214, 0.12);
+      color: var(--butter);
+      border-color: rgba(255, 241, 214, 0.24);
+    }
+
+    .btn-header:hover:not(:disabled) {
+      background: rgba(255, 241, 214, 0.22);
+    }
+
+    .btn-header-admin {
+      background: var(--butter);
+      color: var(--capri);
+    }
+
+    .btn-header-admin:hover:not(:disabled) {
+      background: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--capri);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--butter-light);
+      border-color: var(--blue);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--red-dark);
+    }
+
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--red);
+      border-color: rgba(193, 23, 32, 0.34);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: rgba(193, 23, 32, 0.08);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .btn-icon {
+      padding: 7px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .btn-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* ========= Main Container ========= */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px 20px 56px;
+    }
+
+    /* ========= Auth View ========= */
+    .auth-wrapper {
+      min-height: calc(100dvh - 150px);
+      display: grid;
+      place-items: center;
+      padding: 12px 0;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+    }
+
+    .auth-showcase {
+      background:
+        radial-gradient(360px 260px at 85% 15%, rgba(103, 156, 188, 0.24), transparent 70%),
+        linear-gradient(155deg, var(--capri) 0%, var(--capri-deep) 100%);
+      color: var(--butter);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      border-left: 4px solid var(--red);
+    }
+
+    .auth-showcase-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .auth-logo-frame {
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      background: #FFF4DC;
+      border: 3px solid var(--blue);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .auth-showcase h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--butter);
+    }
+
+    .auth-showcase .auth-lead {
+      margin: 0;
+      color: #CBE0EC;
+      font-size: 0.96rem;
+      max-width: 300px;
+    }
+
+    .auth-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .auth-pillar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 241, 214, 0.08);
+      border: 1px solid rgba(103, 156, 188, 0.28);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--butter);
+    }
+
+    .auth-pillar svg {
+      width: 18px;
+      height: 18px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .auth-form-pane {
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .auth-form-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--capri);
+    }
+
+    .auth-form-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--capri);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #FFFDFA;
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(103, 156, 188, 0.18);
+      outline: none;
+    }
+
+    .form-control.ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .input-wrap .form-control.has-toggle {
+      padding-left: 44px;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .pw-toggle:hover {
+      color: var(--capri);
+      background: rgba(12, 50, 73, 0.06);
+    }
+
+    .pw-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .form-hint {
+      font-size: 0.80rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .form-hint.ok {
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .form-hint.warn {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .auth-buttons .btn {
+      flex: 1 1 150px;
+      padding: 12px 18px;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .status-banner:empty {
+      display: none;
+    }
+
+    .status-info {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--capri);
+    }
+
+    .status-ok {
+      background: rgba(22, 101, 52, 0.08);
+      border-color: rgba(22, 101, 52, 0.28);
+      color: #166534;
+    }
+
+    .status-err {
+      background: rgba(193, 23, 32, 0.08);
+      border-color: rgba(193, 23, 32, 0.28);
+      color: var(--red);
+    }
+
+    .auth-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin: 0;
+    }
+
+    /* ========= Loading State ========= */
+    .loading-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 64px 20px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3.5px solid rgba(103, 156, 188, 0.28);
+      border-top-color: var(--capri);
+      animation: spin 0.78s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========= Page Header / Toolbar ========= */
+    .view-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .view-heading {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--capri);
+      line-height: 1.25;
+    }
+
+    .view-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 38px 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.90rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(103, 156, 188, 0.2);
+    }
+
+    /* ========= Admin Inline Bar ========= */
+    .admin-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-bar-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--capri);
+      font-size: 0.94rem;
+    }
+
+    .admin-bar-label svg {
+      width: 20px;
+      height: 20px;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ========= Courses Grid ========= */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue);
+    }
+
+    .course-card-head {
+      background: linear-gradient(135deg, var(--capri) 0%, var(--capri-soft) 100%);
+      color: var(--butter);
+      padding: 18px 20px 16px;
+      position: relative;
+    }
+
+    .course-code {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 241, 214, 0.16);
+      border: 1px solid rgba(255, 241, 214, 0.30);
+      color: var(--butter);
+      font-size: 0.78rem;
+      font-weight: 700;
+      direction: ltr;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .course-card-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .course-card-body {
+      padding: 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .course-card-desc {
+      margin: 0;
+      font-size: 0.90rem;
+      color: var(--muted);
+    }
+
+    .course-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .course-stat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--butter-light);
+      border: 1px solid rgba(12, 50, 73, 0.08);
+      font-size: 0.82rem;
+      color: var(--capri);
+      font-weight: 600;
+    }
+
+    .course-stat strong {
+      font-weight: 800;
+      color: var(--capri);
+    }
+
+    .course-card-foot {
+      padding: 12px 20px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FFFDFA;
+    }
+
+    .course-admin-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ========= Course Detail View ========= */
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .breadcrumb-link {
+      background: transparent;
+      border: 0;
+      padding: 6px 10px;
+      color: var(--capri);
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .breadcrumb-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb-link:hover {
+      background: rgba(103, 156, 188, 0.16);
+    }
+
+    .breadcrumb-current {
+      color: var(--capri);
+      font-weight: 800;
+    }
+
+    .course-hero {
+      background:
+        radial-gradient(480px 260px at 0% 0%, rgba(103, 156, 188, 0.24), transparent 65%),
+        linear-gradient(135deg, var(--capri) 0%, var(--capri-deep) 100%);
+      color: var(--butter);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--red);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .course-hero-main {
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .course-hero h2 {
+      margin: 8px 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .course-hero p {
+      margin: 0;
+      color: #C9DFEC;
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .course-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 4 Separated Section Tabs */
+    .section-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .section-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      color: var(--capri);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, color 0.16s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .section-tab.active {
+      background: var(--capri);
+      border-color: var(--capri);
+      color: var(--butter);
+      box-shadow: 0 8px 20px rgba(12, 50, 73, 0.22);
+    }
+
+    .section-tab-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .section-tab-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--butter-light);
+      color: var(--capri);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .section-tab.active .section-tab-icon {
+      background: rgba(255, 241, 214, 0.16);
+      color: var(--butter);
+    }
+
+    .section-tab-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .section-tab-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .section-tab-count {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--capri);
+      flex-shrink: 0;
+    }
+
+    .section-tab.active .section-tab-count {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    /* Section Panel */
+    .section-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-panel-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--capri);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-panel-head h3 svg {
+      width: 22px;
+      height: 22px;
+      color: var(--capri);
+      flex-shrink: 0;
+    }
+
+    .section-panel-head p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Items Grid */
+    .items-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: #FFFDFA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .item-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--butter);
+      color: var(--capri);
+      border: 1px solid rgba(12, 50, 73, 0.12);
+    }
+
+    .item-icon.sec-lectures {
+      background: rgba(193, 23, 32, 0.08);
+      color: var(--red);
+      border-color: rgba(193, 23, 32, 0.20);
+    }
+
+    .item-icon.sec-files {
+      background: rgba(103, 156, 188, 0.16);
+      color: var(--capri);
+      border-color: rgba(103, 156, 188, 0.34);
+    }
+
+    .item-icon.sec-quizzes {
+      background: rgba(12, 50, 73, 0.08);
+      color: var(--capri);
+      border-color: rgba(12, 50, 73, 0.20);
+    }
+
+    .item-icon.sec-past_exams {
+      background: var(--butter-warm);
+      color: var(--capri);
+      border-color: rgba(12, 50, 73, 0.16);
+    }
+
+    .item-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .item-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--capri);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .item-desc {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .item-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(12, 50, 73, 0.08);
+    }
+
+    .item-admin-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ========= Empty State ========= */
+    .empty-state {
+      text-align: center;
+      padding: 46px 22px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--butter-light);
+      color: var(--muted);
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+    }
+
+    .empty-state-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .empty-state h4 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--capri);
+    }
+
+    .empty-state p {
+      margin: 0 auto 16px;
+      max-width: 420px;
+      font-size: 0.92rem;
+    }
+
+    /* ========= Unified In-App Viewer Modal ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(7, 34, 51, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .viewer-dialog {
+      width: 100%;
+      max-width: 1120px;
+      max-height: 94dvh;
+      background: var(--capri-deep);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(103, 156, 188, 0.35);
+    }
+
+    .viewer-dialog.is-fullscreen {
+      max-width: 100%;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+
+    .viewer-header {
+      background: var(--capri);
+      color: var(--butter);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--red);
+      flex-shrink: 0;
+    }
+
+    .viewer-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .viewer-kicker {
+      font-size: 0.78rem;
+      color: #B9D6E6;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .viewer-stage {
+      position: relative;
+      background: #061A26;
+      flex: 1;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .viewer-stage.is-video {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-height: calc(94dvh - 76px);
+      min-height: 240px;
+    }
+
+    .viewer-stage.is-doc {
+      height: calc(90dvh - 76px);
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    .viewer-dialog.is-fullscreen .viewer-stage.is-video,
+    .viewer-dialog.is-fullscreen .viewer-stage.is-doc {
+      height: 100%;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+
+    .viewer-frame-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .viewer-frame-host iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+
+    .viewer-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      color: #E2EEF5;
+      font-size: 0.92rem;
+      font-weight: 600;
+      pointer-events: none;
+      background: #061A26;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .viewer-stage.is-doc .viewer-loading {
+      color: var(--capri);
+      background: #FFFFFF;
+    }
+
+    .viewer-stage.is-loaded .viewer-loading {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .viewer-loading .spinner {
+      border-color: rgba(103, 156, 188, 0.35);
+      border-top-color: var(--blue);
+    }
+
+    .viewer-error {
+      padding: 30px 24px;
+      text-align: center;
+      color: #FFFFFF;
+      max-width: 480px;
+    }
+
+    .viewer-stage.is-doc .viewer-error {
+      color: var(--capri);
+    }
+
+    /* ========= Standard Modal Dialog (Admin Forms / Confirm / Drawer) ========= */
+    .dialog-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92dvh;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dialog-card.dialog-wide {
+      max-width: 960px;
+    }
+
+    .dialog-card.dialog-sm {
+      max-width: 460px;
+    }
+
+    .dialog-head {
+      background: var(--capri);
+      color: var(--butter);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--red);
+      flex-shrink: 0;
+    }
+
+    .dialog-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .dialog-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--butter-light);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(193, 23, 32, 0.06);
+      border: 1px solid rgba(193, 23, 32, 0.24);
+      color: var(--capri);
+      font-size: 0.90rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* Admin Manager Overview */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .admin-stat-box {
+      background: var(--butter-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .admin-stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--capri);
+      line-height: 1.2;
+    }
+
+    .admin-stat-box span {
+      font-size: 0.80rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .admin-section-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FFFDFA;
+    }
+
+    .admin-section-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .admin-section-block-head h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--capri);
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row-info {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .admin-row-title {
+      font-weight: 700;
+      color: var(--capri);
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    .admin-row-sub {
+      font-size: 0.80rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .admin-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .admin-filters .form-control {
+      flex: 1 1 160px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .seed-callout {
+      background: linear-gradient(135deg, var(--butter-light) 0%, #FFF 100%);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seed-callout p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* ========= Toast Notifications ========= */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(380px, calc(100vw - 40px));
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--capri);
+      color: var(--butter);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.90rem;
+      font-weight: 600;
+      border-right: 4px solid var(--blue);
+      pointer-events: auto;
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.toast-ok {
+      border-right-color: #22C55E;
+    }
+
+    .toast.toast-err {
+      background: #7A0E14;
+      border-right-color: #FF8A90;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========= Footer ========= */
+    .app-footer {
+      text-align: center;
+      padding: 18px 20px 28px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 900px) {
+      .section-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .auth-card {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .auth-showcase {
+        border-left: 0;
+        border-bottom: 4px solid var(--red);
+        padding: 26px 22px;
+        gap: 18px;
+      }
+      .auth-logo-frame {
+        width: 100px;
+        height: 100px;
+      }
+      .auth-form-pane {
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+      .brand-logo-wrap {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+      }
+      .brand-title {
+        font-size: 1.05rem;
+      }
+      .brand-sub {
+        font-size: 0.76rem;
+      }
+      .user-email {
+        display: none;
+      }
+      .main-container {
+        padding: 18px 14px 48px;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .section-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .section-tab {
+        padding: 10px 10px;
+        gap: 6px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .section-tab-main {
+        gap: 7px;
+        min-width: 0;
+        flex: 1;
+      }
+      .section-tab-icon {
+        width: 28px;
+        height: 28px;
+      }
+      .section-tab-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+      .section-tab-title {
+        font-size: 0.80rem;
+        white-space: normal;
+        line-height: 1.25;
+      }
+      .section-tab-count {
+        padding: 2px 7px;
+        font-size: 0.74rem;
+      }
+      .course-hero {
+        padding: 18px;
+      }
+      .course-hero h2 {
+        font-size: 1.32rem;
+      }
+      .section-panel {
+        padding: 16px;
+      }
+      .items-list {
+        grid-template-columns: 1fr;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-backdrop {
+        padding: 8px;
+      }
+      .viewer-header {
+        padding: 10px 12px;
+      }
+      .toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <button id="brand-home-btn" class="brand" type="button" aria-label="العودة إلى المواد الدراسية">
+        <span class="brand-logo-wrap">
+          <img
+            id="header-logo"
+            src="./assets/logo-dr-adel-draz.png"
+            alt="شعار د. عادل دراز"
+            onerror="window.__applyLogoFallback && window.__applyLogoFallback(this)"
+          />
+        </span>
+        <span class="brand-text">
+          <h1 class="brand-title">Adel Draz Hub</h1>
+          <p class="brand-sub">المنصة التعليمية — د. عادل دراز</p>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button id="install-pwa-btn" class="btn btn-header btn-sm hidden" type="button">تثبيت التطبيق</button>
+        <div id="user-controls" class="header-actions hidden">
+          <div class="user-chip">
+            <span id="user-email" class="user-email"></span>
+            <span id="role-badge" class="badge badge-student">طالب</span>
+          </div>
+          <span id="header-admin-slot"></span>
+          <button id="logout-btn" class="btn btn-header btn-sm" type="button">خروج</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" id="app-main">
+    <!-- Loading Gate -->
+    <section id="loading-view" class="loading-panel" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <div id="loading-text">جاري تجهيز المنصة والتحقق من حالة الدخول...</div>
+    </section>
+
+    <!-- Auth View -->
+    <section id="auth-view" class="auth-wrapper hidden" aria-label="تسجيل الدخول">
+      <div class="auth-card">
+        <aside class="auth-showcase">
+          <div class="auth-showcase-brand">
+            <div class="auth-logo-frame">
+              <img
+                id="login-logo"
+                src="./assets/logo-dr-adel-draz.png"
+                alt="شعار د. عادل دراز"
+                onerror="window.__applyLogoFallback && window.__applyLogoFallback(this)"
+              />
+            </div>
+            <h2>Adel Draz Hub</h2>
+            <p class="auth-lead">المنصة التعليمية الجامعية للدكتور عادل دراز — وصول منظم لكل مادة دراسية داخل تطبيق واحد.</p>
+          </div>
+          <ul class="auth-pillars" id="auth-pillars-list"></ul>
+        </aside>
+
+        <div class="auth-form-pane">
+          <div class="auth-form-head">
+            <h3>تسجيل الدخول إلى المنصة</h3>
+            <p>سجّل دخولك للوصول إلى المواد الدراسية والمحتوى المخصص لك.</p>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <div class="form-field">
+              <label for="email-input">البريد الإلكتروني</label>
+              <input
+                id="email-input"
+                class="form-control ltr"
+                type="email"
+                placeholder="student@university.edu"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-field" style="margin-top: 12px;">
+              <label for="password-input">كلمة المرور</label>
+              <div class="input-wrap">
+                <input
+                  id="password-input"
+                  class="form-control ltr has-toggle"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  id="toggle-pw-btn"
+                  class="pw-toggle"
+                  type="button"
+                  aria-label="إظهار أو إخفاء كلمة المرور"
+                ></button>
+              </div>
+            </div>
+
+            <div class="auth-buttons" style="margin-top: 16px;">
+              <button id="login-btn" class="btn btn-primary" type="submit">دخول</button>
+              <button id="register-btn" class="btn btn-outline" type="button">إنشاء حساب طالب</button>
+            </div>
+          </form>
+
+          <div id="auth-status" class="status-banner" role="status" aria-live="polite"></div>
+
+          <p class="auth-note">
+            حسابات الطلاب للعرض والقراءة فقط داخل المنصة. يمكنك تثبيت التطبيق على هاتفك من قائمة المتصفح للوصول السريع.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Courses View -->
+    <section id="courses-view" class="hidden" aria-label="المواد الدراسية">
+      <div class="view-toolbar">
+        <div>
+          <h2 class="view-heading">المواد الدراسية</h2>
+          <p class="view-subtitle">اختر المادة لفتح المحاضرات والملفات والاختبارات وأرشيف الامتحانات السابقة.</p>
+        </div>
+        <div class="toolbar-controls">
+          <div id="courses-search-wrap" class="search-box hidden"></div>
+        </div>
+      </div>
+      <div id="courses-admin-bar-slot"></div>
+      <div id="courses-content"></div>
+    </section>
+
+    <!-- Authenticated Course Detail View -->
+    <section id="course-detail-view" class="hidden" aria-label="تفاصيل المادة الدراسية">
+      <div class="breadcrumb-bar">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <button id="back-to-courses-btn" class="breadcrumb-link" type="button"></button>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-course-label" class="breadcrumb-current"></span>
+        </nav>
+      </div>
+
+      <div id="course-hero-slot"></div>
+      <div id="section-tabs-slot" class="section-tabs" role="tablist" aria-label="أقسام المادة"></div>
+      <div id="section-panel-slot" class="section-panel" role="tabpanel"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Adel Draz Hub — المنصة التعليمية للدكتور عادل دراز
+  </footer>
+
+  <!-- Unified In-App Viewer Modal Host -->
+  <div id="viewer-root" class="hidden" aria-live="polite"></div>
+
+  <!-- Admin / Confirmation Modals Host (mounted dynamically only when needed) -->
+  <div id="modal-root" class="hidden"></div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    window.__LOGO_FALLBACK_DATA_URI =
+      "data:image/svg+xml;base64," +
+      "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRkZGMUQ2Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDMzI0OSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY3OUNCQyIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTMwIDc2IFE2MCA2MiA5MCA3NiBMODggODggUTYwIDc2IDMyIDg4IFoiIGZpbGw9IiNDMTE3MjAiLz4KICA8dGV4dCB4PSI2MCIgeT0iNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIzMiIgZmlsbD0iIzBDMzI0OSI+QUQ8L3RleHQ+Cjwvc3ZnPg==";
+
+    window.__applyLogoFallback = function (img) {
+      if (!img || img.dataset.fallbackApplied === "1") return;
+      img.dataset.fallbackApplied = "1";
+      img.onerror = null;
+      img.src = window.__LOGO_FALLBACK_DATA_URI;
+    };
+
+    // Guard against hanging forever if Firebase CDN is unreachable.
+    window.__adelHubLoaded = false;
+    setTimeout(function () {
+      if (!window.__adelHubLoaded) {
+        var loadingView = document.getElementById("loading-view");
+        var authView = document.getElementById("auth-view");
+        var statusEl = document.getElementById("auth-status");
+        if (loadingView) loadingView.classList.add("hidden");
+        if (authView) authView.classList.remove("hidden");
+        if (statusEl) {
+          var proto = window.location ? window.location.protocol : "";
+          statusEl.className = "status-banner status-err";
+          statusEl.textContent = proto === "file:"
+            ? "تعذر تحميل وحدات الاتصال عند فتح الملف مباشرة عبر file://. افتح التطبيق عبر خادم HTTP أو رابط GitHub Pages."
+            : "تعذر تحميل خدمات المنصة. تحقق من اتصال الإنترنت وأعد المحاولة.";
+        }
+      }
+    }, 8000);
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics, isSupported as isAnalyticsSupported } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import {
+      getAuth,
+      initializeAuth,
+      inMemoryPersistence,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      writeBatch,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    window.__adelHubLoaded = true;
+
+    /* ============================================================
+       1. Constants & Existing Firebase Project Configuration
+       ============================================================ */
+    const ADMIN_EMAIL = "adel.emam.draz@gmail.com";
+    const COLLECTIONS = Object.freeze({
+      courses: "courses",
+      items: "course_items"
+    });
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBycUOsRlwqlb9Lz78IChpEDulzTj55vss",
+      authDomain: "college-25557.firebaseapp.com",
+      projectId: "college-25557",
+      storageBucket: "college-25557.firebasestorage.app",
+      messagingSenderId: "197634365360",
+      appId: "1:197634365360:web:e346ace754385ac3d8a875",
+      measurementId: "G-HQ3J3QGGH8"
+    };
+
+    const SECTIONS = Object.freeze([
+      {
+        id: "lectures",
+        label: "المحاضرات",
+        shortLabel: "محاضرة",
+        description: "شروحات مرئية مدمجة للمتابعة داخل المنصة مباشرة.",
+        openLabel: "مشاهدة المحاضرة",
+        emptyTitle: "لا توجد محاضرات بعد",
+        emptyDesc: "لم تتم إضافة محاضرات مرئية في هذه المادة حتى الآن.",
+        icon: "play"
+      },
+      {
+        id: "files",
+        label: "الملفات",
+        shortLabel: "ملف",
+        description: "ملخصات ومذكرات دراسية جاهزة للقراءة داخل التطبيق.",
+        openLabel: "فتح الملف",
+        emptyTitle: "لا توجد ملفات أو ملخصات بعد",
+        emptyDesc: "لم تتم إضافة ملخصات أو ملفات دراسية في هذه المادة حتى الآن.",
+        icon: "file"
+      },
+      {
+        id: "quizzes",
+        label: "الاختبارات",
+        shortLabel: "اختبار",
+        description: "اختبارات تفاعلية مدمجة في بيئة معزولة لقياس الفهم.",
+        openLabel: "بدء الاختبار",
+        emptyTitle: "لا توجد اختبارات بعد",
+        emptyDesc: "لم تتم إضافة اختبارات تفاعلية في هذه المادة حتى الآن.",
+        icon: "quiz"
+      },
+      {
+        id: "past_exams",
+        label: "امتحانات سابقة",
+        shortLabel: "امتحان سابق",
+        description: "أرشيف مستقل لامتحانات السنوات السابقة للمراجعة والتدريب.",
+        openLabel: "عرض الامتحان",
+        emptyTitle: "لا توجد امتحانات سابقة بعد",
+        emptyDesc: "لم تتم إضافة امتحانات سنوات سابقة لهذه المادة حتى الآن.",
+        icon: "archive"
+      }
+    ]);
+
+    const SECTION_MAP = Object.freeze(
+      Object.fromEntries(SECTIONS.map((s) => [s.id, s]))
+    );
+
+    const KIND_OPTIONS = Object.freeze([
+      { value: "video", label: "فيديو مدمج" },
+      { value: "drive", label: "مستند / ملف مدمج" },
+      { value: "embed", label: "رابط تفاعلي مدمج" }
+    ]);
+
+    const SEED_DATA = Object.freeze({
+      course: {
+        code: "ANS 101",
+        name: "حيوان زراعي",
+        description: "مقرر أساسي في الحيوان الزراعي يضم المحاضرات، الملخصات، الاختبارات التفاعلية، وأرشيف الامتحانات السابقة.",
+        order: 1
+      },
+      items: [
+        {
+          section: "lectures",
+          title: "المحاضرة الأولى — حيوان زراعي",
+          kind: "video",
+          url: "https://youtu.be/awQocActiN4?si=cJZPP7Cj5-aKDnww",
+          order: 1
+        },
+        {
+          section: "files",
+          title: "ملخص المحاضرة الأولى",
+          kind: "drive",
+          url: "https://drive.google.com/file/d/1I5oFzHSBbwDhVSQAOXef_c0t_WS4t6Uf/view?usp=drivesdk",
+          order: 1
+        },
+        {
+          section: "quizzes",
+          title: "اختبار المحاضرة الأولى",
+          kind: "drive",
+          url: "https://drive.google.com/file/d/1mKOEZ0jS5SFfk9pOF_p1P-6SS-IK0LpV/view?usp=drivesdk",
+          order: 1
+        },
+        {
+          section: "past_exams",
+          title: "امتحان السنة السابقة 2025",
+          kind: "drive",
+          url: "https://drive.google.com/file/d/1JxBYOTAiiywMA-ARXtF4UtdiLmOLHnbk/view?usp=drivesdk",
+          order: 1
+        }
+      ]
+    });
+
+    /* ============================================================
+       2. Safe SVG Icons & DOM Builders (No innerHTML for user/DB data)
+       ============================================================ */
+    const ICON_PATHS = {
+      play: [["polygon", { points: "6 4 20 12 6 20 6 4" }]],
+      file: [
+        ["path", { d: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" }],
+        ["polyline", { points: "14 2 14 8 20 8" }],
+        ["line", { x1: "8", y1: "13", x2: "16", y2: "13" }],
+        ["line", { x1: "8", y1: "17", x2: "13", y2: "17" }]
+      ],
+      quiz: [
+        ["rect", { x: "4", y: "3", width: "16", height: "18", rx: "2" }],
+        ["path", { d: "M9 8h6" }],
+        ["path", { d: "m9 13 2 2 4-4" }]
+      ],
+      archive: [
+        ["rect", { x: "2", y: "4", width: "20", height: "5", rx: "1" }],
+        ["path", { d: "M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" }],
+        ["path", { d: "M10 13h4" }]
+      ],
+      back: [
+        ["line", { x1: "5", y1: "12", x2: "19", y2: "12" }],
+        ["polyline", { points: "12 5 19 12 12 19" }]
+      ],
+      forward: [
+        ["line", { x1: "19", y1: "12", x2: "5", y2: "12" }],
+        ["polyline", { points: "12 19 5 12 12 5" }]
+      ],
+      plus: [
+        ["line", { x1: "12", y1: "5", x2: "12", y2: "19" }],
+        ["line", { x1: "5", y1: "12", x2: "19", y2: "12" }]
+      ],
+      edit: [
+        ["path", { d: "M12 20h9" }],
+        ["path", { d: "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" }]
+      ],
+      trash: [
+        ["polyline", { points: "3 6 5 6 21 6" }],
+        ["path", { d: "M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" }],
+        ["path", { d: "M10 11v6" }],
+        ["path", { d: "M14 11v6" }],
+        ["path", { d: "M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" }]
+      ],
+      close: [
+        ["line", { x1: "18", y1: "6", x2: "6", y2: "18" }],
+        ["line", { x1: "6", y1: "6", x2: "18", y2: "18" }]
+      ],
+      search: [
+        ["circle", { cx: "11", cy: "11", r: "8" }],
+        ["line", { x1: "21", y1: "21", x2: "16.65", y2: "16.65" }]
+      ],
+      settings: [
+        ["circle", { cx: "12", cy: "12", r: "3" }],
+        ["path", { d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" }]
+      ],
+      expand: [
+        ["polyline", { points: "15 3 21 3 21 9" }],
+        ["polyline", { points: "9 21 3 21 3 15" }],
+        ["line", { x1: "21", y1: "3", x2: "14", y2: "10" }],
+        ["line", { x1: "3", y1: "21", x2: "10", y2: "14" }]
+      ],
+      compress: [
+        ["polyline", { points: "4 14 10 14 10 20" }],
+        ["polyline", { points: "20 10 14 10 14 4" }],
+        ["line", { x1: "14", y1: "10", x2: "21", y2: "3" }],
+        ["line", { x1: "3", y1: "21", x2: "10", y2: "14" }]
+      ],
+      eye: [
+        ["path", { d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" }],
+        ["circle", { cx: "12", cy: "12", r: "3" }]
+      ],
+      eyeOff: [
+        ["path", { d: "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" }],
+        ["path", { d: "M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" }],
+        ["line", { x1: "1", y1: "1", x2: "23", y2: "23" }]
+      ],
+      seed: [
+        ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3" }],
+        ["path", { d: "M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" }],
+        ["path", { d: "M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" }]
+      ],
+      shield: [
+        ["path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }]
+      ],
+      book: [
+        ["path", { d: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20" }],
+        ["path", { d: "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" }]
+      ]
+    };
+
+    function createIcon(name) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("width", "20");
+      svg.setAttribute("height", "20");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      const shapes = ICON_PATHS[name] || ICON_PATHS.file;
+      for (const [tag, attrs] of shapes) {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, v);
+        }
+        svg.appendChild(node);
+      }
+      return svg;
+    }
+
+    function el(tag, props, ...children) {
+      const node = document.createElement(tag);
+      if (props) {
+        for (const [key, val] of Object.entries(props)) {
+          if (val === null || val === undefined || val === false) continue;
+          if (key === "className") {
+            node.className = val;
+          } else if (key === "dataset") {
+            for (const [dk, dv] of Object.entries(val)) {
+              node.dataset[dk] = dv;
+            }
+          } else if (key.startsWith("on") && typeof val === "function") {
+            node.addEventListener(key.slice(2).toLowerCase(), val);
+          } else if (val === true) {
+            node.setAttribute(key, "");
+          } else {
+            node.setAttribute(key, String(val));
+          }
+        }
+      }
+      for (const child of children) {
+        if (child === null || child === undefined || child === false) continue;
+        if (typeof child === "string" || typeof child === "number") {
+          node.appendChild(document.createTextNode(String(child)));
+        } else {
+          node.appendChild(child);
+        }
+      }
+      return node;
+    }
+
+    /* ============================================================
+       3. URL Parsing & Safe Embed Builders
+       ============================================================ */
+    function isSafeHttpUrl(raw) {
+      if (!raw || typeof raw !== "string") return false;
+      try {
+        const parsed = new URL(raw.trim());
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function extractYouTubeId(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return null;
+      let parsed;
+      try {
+        parsed = new URL(rawUrl.trim());
+      } catch {
+        return null;
+      }
+      const host = parsed.hostname.replace(/^www\./i, "").replace(/^m\./i, "").toLowerCase();
+      let candidate = "";
+
+      if (host === "youtu.be") {
+        candidate = parsed.pathname.replace(/^\/+/, "").split("/")[0] || "";
+      } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (parsed.pathname === "/watch") {
+          candidate = parsed.searchParams.get("v") || "";
+        } else if (parts.length >= 2 && ["embed", "shorts", "live", "v"].includes(parts[0])) {
+          candidate = parts[1];
+        }
+      } else {
+        return null;
+      }
+
+      return /^[A-Za-z0-9_-]{6,20}$/.test(candidate) ? candidate : null;
+    }
+
+    function extractDrivePreviewUrl(rawUrl) {
+      if (!isSafeHttpUrl(rawUrl)) return null;
+      let parsed;
+      try {
+        parsed = new URL(rawUrl.trim());
+      } catch {
+        return null;
+      }
+      const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+
+      if (host === "drive.google.com") {
+        const matchFile = parsed.pathname.match(/\/file\/d\/([A-Za-z0-9_-]{10,})/);
+        if (matchFile) return `https://drive.google.com/file/d/${matchFile[1]}/preview`;
+        const idParam = parsed.searchParams.get("id");
+        if (idParam && /^[A-Za-z0-9_-]{10,}$/.test(idParam)) {
+          return `https://drive.google.com/file/d/${idParam}/preview`;
+        }
+      }
+
+      if (host === "docs.google.com") {
+        const matchDoc = parsed.pathname.match(/\/(document|presentation|spreadsheets)\/d\/([A-Za-z0-9_-]{10,})/);
+        if (matchDoc) {
+          return `https://docs.google.com/${matchDoc[1]}/d/${matchDoc[2]}/preview`;
+        }
+      }
+
+      return null;
+    }
+
+    function resolveEmbedTarget(item) {
+      const url = (item.url || "").trim();
+      const kind = (item.kind || "").toLowerCase();
+
+      const ytId = extractYouTubeId(url);
+      if (ytId && (kind === "video" || item.section === "lectures" || !kind)) {
+        return {
+          mode: "video",
+          src: `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`
+        };
+      }
+
+      const drivePreview = extractDrivePreviewUrl(url);
+      if (drivePreview) {
+        return {
+          mode: "doc",
+          src: drivePreview
+        };
+      }
+
+      if (ytId) {
+        return {
+          mode: "video",
+          src: `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`
+        };
+      }
+
+      if (isSafeHttpUrl(url)) {
+        const parsed = new URL(url);
+        if (parsed.protocol === "http:") {
+          parsed.protocol = "https:";
+        }
+        return {
+          mode: kind === "video" ? "video" : "doc",
+          src: parsed.toString()
+        };
+      }
+
+      return null;
+    }
+
+    function inferKindFromUrl(rawUrl, sectionId) {
+      if (extractYouTubeId(rawUrl)) return "video";
+      if (extractDrivePreviewUrl(rawUrl)) return "drive";
+      if (sectionId === "lectures") return "video";
+      if (sectionId === "quizzes") return "embed";
+      return "drive";
+    }
+
+    function normalizeSection(raw) {
+      const val = String(raw || "").trim().toLowerCase();
+      if (SECTION_MAP[val]) return val;
+      if (val === "lecture" || val === "videos" || val === "video") return "lectures";
+      if (val === "file" || val === "summary" || val === "summaries" || val === "pdf") return "files";
+      if (val === "quiz" || val === "test" || val === "tests") return "quizzes";
+      if (val === "exam" || val === "exams" || val === "past_exam" || val === "pastexams") return "past_exams";
+      return "files";
+    }
+
+    function timestampMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts.seconds === "number") return ts.seconds * 1000;
+      if (typeof ts === "number") return ts;
+      return 0;
+    }
+
+    function sortCoursesList(list) {
+      return [...list].sort((a, b) => {
+        const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
+        const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
+        if (ao !== bo) return ao - bo;
+        const ad = timestampMillis(a.createdAt);
+        const bd = timestampMillis(b.createdAt);
+        if (ad !== bd) return ad - bd;
+        return String(a.code || "").localeCompare(String(b.code || ""), "ar");
+      });
+    }
+
+    function sortItemsList(list) {
+      return [...list].sort((a, b) => {
+        const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
+        const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
+        if (ao !== bo) return ao - bo;
+        const ad = timestampMillis(a.createdAt);
+        const bd = timestampMillis(b.createdAt);
+        if (ad !== bd) return ad - bd;
+        return String(a.title || "").localeCompare(String(b.title || ""), "ar");
+      });
+    }
+
+    /* ============================================================
+       4. Firebase Initialization
+       ============================================================ */
+    let app;
+    let auth;
+    let db;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      isAnalyticsSupported()
+        .then((supported) => {
+          if (supported) {
+            try { getAnalytics(app); } catch { /* ignore blocked analytics */ }
+          }
+        })
+        .catch(() => {});
+
+      try {
+        auth = getAuth(app);
+      } catch {
+        auth = initializeAuth(app, { persistence: inMemoryPersistence });
+      }
+      db = getFirestore(app);
+    } catch (initErr) {
+      console.error("Firebase initialization error:", initErr);
+      const loadingView = document.getElementById("loading-view");
+      const authView = document.getElementById("auth-view");
+      const statusEl = document.getElementById("auth-status");
+      if (loadingView) loadingView.classList.add("hidden");
+      if (authView) authView.classList.remove("hidden");
+      if (statusEl) {
+        statusEl.className = "status-banner status-err";
+        statusEl.textContent = "تعذر تهيئة خدمات المنصة. يرجى تحديث الصفحة والمحاولة لاحقًا.";
+      }
+      throw initErr;
+    }
+
+    /* ============================================================
+       5. Application State
+       ============================================================ */
+    const state = {
+      user: null,
+      courses: [],
+      items: [],
+      selectedCourseId: null,
+      activeSection: "lectures",
+      coursesQuery: "",
+      itemsQuery: "",
+      dataLoaded: false,
+      loadingData: false,
+      loadError: "",
+      lastFocusEl: null,
+      activeViewerItem: null,
+      adminDrawerOpen: false,
+      adminFilterCourse: "all",
+      adminFilterSection: "all"
+    };
+
+    function isAdminUser(user) {
+      return Boolean(
+        user &&
+        typeof user.email === "string" &&
+        user.email.trim().toLowerCase() === ADMIN_EMAIL
+      );
+    }
+
+    function requireAdmin() {
+      if (!isAdminUser(state.user)) {
+        showToast("هذه العملية متاحة لحساب الأدمن فقط.", "err");
+        return false;
+      }
+      return true;
+    }
+
+    /* ============================================================
+       6. Static UI References & One-Time Setup
+       ============================================================ */
+    const dom = {
+      brandHomeBtn: document.getElementById("brand-home-btn"),
+      installPwaBtn: document.getElementById("install-pwa-btn"),
+      userControls: document.getElementById("user-controls"),
+      userEmail: document.getElementById("user-email"),
+      roleBadge: document.getElementById("role-badge"),
+      headerAdminSlot: document.getElementById("header-admin-slot"),
+      logoutBtn: document.getElementById("logout-btn"),
+      loadingView: document.getElementById("loading-view"),
+      authView: document.getElementById("auth-view"),
+      authForm: document.getElementById("auth-form"),
+      authPillarsList: document.getElementById("auth-pillars-list"),
+      emailInput: document.getElementById("email-input"),
+      passwordInput: document.getElementById("password-input"),
+      togglePwBtn: document.getElementById("toggle-pw-btn"),
+      loginBtn: document.getElementById("login-btn"),
+      registerBtn: document.getElementById("register-btn"),
+      authStatus: document.getElementById("auth-status"),
+      coursesView: document.getElementById("courses-view"),
+      coursesSearchWrap: document.getElementById("courses-search-wrap"),
+      coursesAdminBarSlot: document.getElementById("courses-admin-bar-slot"),
+      coursesContent: document.getElementById("courses-content"),
+      courseDetailView: document.getElementById("course-detail-view"),
+      backToCoursesBtn: document.getElementById("back-to-courses-btn"),
+      breadcrumbCourseLabel: document.getElementById("breadcrumb-course-label"),
+      courseHeroSlot: document.getElementById("course-hero-slot"),
+      sectionTabsSlot: document.getElementById("section-tabs-slot"),
+      sectionPanelSlot: document.getElementById("section-panel-slot"),
+      viewerRoot: document.getElementById("viewer-root"),
+      modalRoot: document.getElementById("modal-root"),
+      toastContainer: document.getElementById("toast-container")
+    };
+
+    // Populate static login pillars & icons safely
+    for (const sec of SECTIONS) {
+      dom.authPillarsList.appendChild(
+        el("li", { className: "auth-pillar" }, createIcon(sec.icon), sec.label)
+      );
+    }
+
+    dom.togglePwBtn.appendChild(createIcon("eye"));
+    dom.togglePwBtn.addEventListener("click", () => {
+      const showing = dom.passwordInput.type === "text";
+      dom.passwordInput.type = showing ? "password" : "text";
+      dom.togglePwBtn.replaceChildren(createIcon(showing ? "eye" : "eyeOff"));
+    });
+
+    dom.backToCoursesBtn.append(createIcon("back"), "رجوع إلى المواد");
+
+    /* ============================================================
+       7. Toast & Auth Status Helpers
+       ============================================================ */
+    function showToast(message, kind = "info") {
+      while (dom.toastContainer.children.length >= 2) {
+        dom.toastContainer.firstElementChild.remove();
+      }
+      const cls = kind === "ok" ? "toast toast-ok" : kind === "err" ? "toast toast-err" : "toast";
+      const toast = el("div", { className: cls, role: "status" }, message);
+      dom.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.22s ease";
+        setTimeout(() => toast.remove(), 240);
+      }, 3600);
+    }
+
+    function setAuthStatus(message, kind = "info") {
+      if (!message) {
+        dom.authStatus.textContent = "";
+        dom.authStatus.className = "status-banner";
+        return;
+      }
+      dom.authStatus.textContent = message;
+      dom.authStatus.className = `status-banner status-${kind}`;
+    }
+
+    function formatAuthError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+        return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+      }
+      if (code === "auth/invalid-email") return "صيغة البريد الإلكتروني غير صحيحة.";
+      if (code === "auth/email-already-in-use") return "هذا البريد الإلكتروني مسجل بالفعل.";
+      if (code === "auth/weak-password") return "كلمة المرور يجب أن تتكون من 6 أحرف على الأقل.";
+      if (code === "auth/operation-not-allowed") return "طريقة الدخول بالبريد وكلمة المرور غير مفعّلة في المشروع.";
+      if (code === "auth/unauthorized-domain") return "النطاق الحالي غير مصرح به في إعدادات المصادقة.";
+      if (code === "auth/user-disabled") return "تم تعطيل هذا الحساب.";
+      if (code === "auth/too-many-requests") return "محاولات كثيرة متتالية. يرجى الانتظار قليلًا ثم إعادة المحاولة.";
+      if (code === "auth/network-request-failed") return "تعذر الاتصال بالخادم. تحقق من اتصال الإنترنت.";
+      return "حدث خطأ أثناء المصادقة. يرجى المحاولة مرة أخرى.";
+    }
+
+    function formatFirestoreError(err, actionLabel) {
+      const code = err && err.code ? err.code : "";
+      if (code === "permission-denied") {
+        return `غير مصرح بتنفيذ "${actionLabel}" وفق قواعد الأمان في Firestore.`;
+      }
+      if (code === "unavailable") {
+        return "الخدمة غير متاحة حاليًا. تحقق من اتصال الإنترنت.";
+      }
+      return `تعذر ${actionLabel}. يرجى المحاولة مرة أخرى.`;
+    }
+
+    /* ============================================================
+       8. Navigation Hash Sync (Supports Back Button cleanly)
+       ============================================================ */
+    function readRouteFromHash() {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash) return { courseId: null, section: "lectures" };
+      const params = new URLSearchParams(hash);
+      const courseId = params.get("course");
+      const section = normalizeSection(params.get("section"));
+      return { courseId: courseId || null, section };
+    }
+
+    function writeRouteToHash(courseId, section, replace = false) {
+      let target = "";
+      if (courseId) {
+        const params = new URLSearchParams();
+        params.set("course", courseId);
+        params.set("section", SECTION_MAP[section] ? section : "lectures");
+        target = `#${params.toString()}`;
+      }
+      if (window.location.hash === target) return;
+      if (replace) {
+        history.replaceState(null, "", target || window.location.pathname + window.location.search);
+      } else {
+        history.pushState(null, "", target || window.location.pathname + window.location.search);
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (!state.user) return;
+      const route = readRouteFromHash();
+      if (route.courseId && state.courses.some((c) => c.id === route.courseId)) {
+        state.selectedCourseId = route.courseId;
+        state.activeSection = route.section;
+      } else {
+        state.selectedCourseId = null;
+      }
+      state.itemsQuery = "";
+      renderApp();
+    });
+
+    /* ============================================================
+       9. Firestore Data Access Layer (collections: courses, course_items)
+       ============================================================ */
+    async function loadPlatformData(preserveRoute = true) {
+      if (!state.user) return;
+      state.loadingData = true;
+      state.loadError = "";
+      renderApp();
+
+      try {
+        const [coursesSnap, itemsSnap] = await Promise.all([
+          getDocs(collection(db, COLLECTIONS.courses)),
+          getDocs(collection(db, COLLECTIONS.items))
+        ]);
+
+        state.courses = sortCoursesList(
+          coursesSnap.docs.map((d) => {
+            const data = d.data() || {};
+            return {
+              id: d.id,
+              code: String(data.code || "").trim(),
+              name: String(data.name || data.title || "").trim(),
+              description: String(data.description || "").trim(),
+              order: data.order ?? 9999,
+              createdAt: data.createdAt || null,
+              updatedAt: data.updatedAt || null
+            };
+          })
+        );
+
+        state.items = sortItemsList(
+          itemsSnap.docs.map((d) => {
+            const data = d.data() || {};
+            const section = normalizeSection(data.section);
+            const url = String(data.url || "").trim();
+            return {
+              id: d.id,
+              courseId: String(data.courseId || "").trim(),
+              section,
+              title: String(data.title || data.name || "").trim(),
+              kind: String(data.kind || inferKindFromUrl(url, section)).trim().toLowerCase(),
+              url,
+              description: String(data.description || "").trim(),
+              order: data.order ?? 9999,
+              createdAt: data.createdAt || null,
+              updatedAt: data.updatedAt || null
+            };
+          })
+        );
+
+        state.dataLoaded = true;
+
+        if (preserveRoute) {
+          const route = readRouteFromHash();
+          if (route.courseId && state.courses.some((c) => c.id === route.courseId)) {
+            state.selectedCourseId = route.courseId;
+            state.activeSection = route.section;
+          } else if (state.selectedCourseId && !state.courses.some((c) => c.id === state.selectedCourseId)) {
+            state.selectedCourseId = null;
+            writeRouteToHash(null, "lectures", true);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load platform data:", err);
+        state.loadError = formatFirestoreError(err, "تحميل بيانات المواد");
+      } finally {
+        state.loadingData = false;
+        renderApp();
+        if (state.adminDrawerOpen && isAdminUser(state.user)) {
+          renderAdminDrawerContent();
+        }
+      }
+    }
+
+    async function saveCourseRecord(existingId, payload) {
+      if (!requireAdmin()) return false;
+      const clean = {
+        code: payload.code.trim().toUpperCase(),
+        name: payload.name.trim(),
+        description: (payload.description || "").trim(),
+        order: Number.isFinite(Number(payload.order)) && payload.order !== "" ? Number(payload.order) : 9999,
+        updatedAt: serverTimestamp()
+      };
+      if (!clean.code || !clean.name) {
+        showToast("يرجى إدخال كود المادة واسمها.", "err");
+        return false;
+      }
+
+      try {
+        if (existingId) {
+          await updateDoc(doc(db, COLLECTIONS.courses, existingId), clean);
+          showToast(`تم تحديث بيانات المادة "${clean.name}".`, "ok");
+        } else {
+          clean.createdAt = serverTimestamp();
+          const ref = await addDoc(collection(db, COLLECTIONS.courses), clean);
+          showToast(`تمت إضافة المادة "${clean.name}".`, "ok");
+          state.adminFilterCourse = ref.id;
+        }
+        await loadPlatformData(true);
+        return true;
+      } catch (err) {
+        console.error("Save course failed:", err);
+        showToast(formatFirestoreError(err, "حفظ المادة"), "err");
+        return false;
+      }
+    }
+
+    async function deleteCourseRecord(courseId, deleteChildren) {
+      if (!requireAdmin()) return false;
+      const course = state.courses.find((c) => c.id === courseId);
+      if (!course) return false;
+
+      try {
+        if (deleteChildren) {
+          const childSnap = await getDocs(
+            query(collection(db, COLLECTIONS.items), where("courseId", "==", courseId))
+          );
+          const childDocs = childSnap.docs;
+          // Chunk in batches of 400 to stay safely below Firestore's 500 write limit.
+          for (let i = 0; i < childDocs.length; i += 400) {
+            const batch = writeBatch(db);
+            for (const d of childDocs.slice(i, i + 400)) {
+              batch.delete(d.ref);
+            }
+            await batch.commit();
+          }
+        }
+        await deleteDoc(doc(db, COLLECTIONS.courses, courseId));
+
+        if (state.selectedCourseId === courseId) {
+          state.selectedCourseId = null;
+          writeRouteToHash(null, "lectures", true);
+        }
+        if (state.adminFilterCourse === courseId) {
+          state.adminFilterCourse = "all";
+        }
+        showToast(
+          deleteChildren
+            ? `تم حذف المادة "${course.name}" وجميع عناصرها التابعة.`
+            : `تم حذف المادة "${course.name}".`,
+          "ok"
+        );
+        await loadPlatformData(true);
+        return true;
+      } catch (err) {
+        console.error("Delete course failed:", err);
+        showToast(formatFirestoreError(err, "حذف المادة"), "err");
+        return false;
+      }
+    }
+
+    async function saveItemRecord(existingId, payload) {
+      if (!requireAdmin()) return false;
+      const section = normalizeSection(payload.section);
+      const url = (payload.url || "").trim();
+      const title = (payload.title || "").trim();
+      const courseId = (payload.courseId || "").trim();
+
+      if (!courseId || !title || !url) {
+        showToast("يرجى اختيار المادة وإدخال العنوان والرابط.", "err");
+        return false;
+      }
+      if (!isSafeHttpUrl(url)) {
+        showToast("يرجى إدخال رابط صحيح يبدأ بـ https:// أو http://.", "err");
+        return false;
+      }
+
+      const clean = {
+        courseId,
+        section,
+        title,
+        kind: payload.kind || inferKindFromUrl(url, section),
+        url,
+        description: (payload.description || "").trim(),
+        order: Number.isFinite(Number(payload.order)) && payload.order !== "" ? Number(payload.order) : 9999,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (existingId) {
+          await updateDoc(doc(db, COLLECTIONS.items, existingId), clean);
+          showToast(`تم تحديث "${title}".`, "ok");
+        } else {
+          clean.createdAt = serverTimestamp();
+          await addDoc(collection(db, COLLECTIONS.items), clean);
+          showToast(`تمت إضافة "${title}" إلى ${SECTION_MAP[section].label}.`, "ok");
+        }
+        await loadPlatformData(true);
+        return true;
+      } catch (err) {
+        console.error("Save item failed:", err);
+        showToast(formatFirestoreError(err, "حفظ العنصر"), "err");
+        return false;
+      }
+    }
+
+    async function deleteItemRecord(itemId) {
+      if (!requireAdmin()) return false;
+      const item = state.items.find((it) => it.id === itemId);
+      if (!item) return false;
+      try {
+        await deleteDoc(doc(db, COLLECTIONS.items, itemId));
+        if (state.activeViewerItem && state.activeViewerItem.id === itemId) {
+          closeViewer();
+        }
+        showToast(`تم حذف "${item.title}".`, "ok");
+        await loadPlatformData(true);
+        return true;
+      } catch (err) {
+        console.error("Delete item failed:", err);
+        showToast(formatFirestoreError(err, "حذف العنصر"), "err");
+        return false;
+      }
+    }
+
+    async function seedInitialData() {
+      if (!requireAdmin()) return false;
+      try {
+        let course = state.courses.find(
+          (c) => c.code.toLowerCase() === SEED_DATA.course.code.toLowerCase()
+        );
+        let addedCourse = 0;
+        let addedItems = 0;
+
+        if (!course) {
+          const ref = await addDoc(collection(db, COLLECTIONS.courses), {
+            ...SEED_DATA.course,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          course = { id: ref.id, ...SEED_DATA.course };
+          addedCourse = 1;
+        }
+
+        const existingItems = state.items.filter((it) => it.courseId === course.id);
+        for (const seedItem of SEED_DATA.items) {
+          const exists = existingItems.some(
+            (it) =>
+              it.section === seedItem.section &&
+              (it.url === seedItem.url || it.title === seedItem.title)
+          );
+          if (!exists) {
+            await addDoc(collection(db, COLLECTIONS.items), {
+              courseId: course.id,
+              section: seedItem.section,
+              title: seedItem.title,
+              kind: seedItem.kind,
+              url: seedItem.url,
+              description: "",
+              order: seedItem.order,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            addedItems += 1;
+          }
+        }
+
+        await loadPlatformData(true);
+
+        if (addedCourse === 0 && addedItems === 0) {
+          showToast("بيانات البداية (ANS 101 — حيوان زراعي) موجودة بالفعل.", "info");
+        } else {
+          showToast(
+            `تم إدراج بيانات البداية بنجاح (${addedCourse ? "مادة واحدة + " : ""}${addedItems} عناصر جديدة).`,
+            "ok"
+          );
+        }
+        return true;
+      } catch (err) {
+        console.error("Seed failed:", err);
+        showToast(formatFirestoreError(err, "إدراج بيانات البداية"), "err");
+        return false;
+      }
+    }
+
+    /* ============================================================
+       10. Unified In-App Viewer (Immediate Teardown on Close)
+       ============================================================ */
+    function closeViewer() {
+      const host = dom.viewerRoot.querySelector(".viewer-frame-host");
+      if (host) {
+        const frame = host.querySelector("iframe");
+        if (frame) {
+          try { frame.setAttribute("src", "about:blank"); } catch { /* ignore */ }
+          try { frame.removeAttribute("srcdoc"); } catch { /* ignore */ }
+          frame.remove();
+        }
+        host.replaceChildren();
+      }
+      dom.viewerRoot.replaceChildren();
+      dom.viewerRoot.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+      state.activeViewerItem = null;
+      if (state.lastFocusEl && typeof state.lastFocusEl.focus === "function") {
+        state.lastFocusEl.focus();
+        state.lastFocusEl = null;
+      }
+    }
+
+    function openViewer(item, openerEl) {
+      if (!state.user || !item) return;
+      closeViewer();
+
+      const course = state.courses.find((c) => c.id === item.courseId);
+      const section = SECTION_MAP[item.section] || SECTIONS[0];
+      const target = resolveEmbedTarget(item);
+
+      state.lastFocusEl = openerEl || document.activeElement;
+      state.activeViewerItem = item;
+
+      const dialog = el("div", {
+        className: "viewer-dialog",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": item.title
+      });
+
+      const kickerParts = [];
+      if (course) kickerParts.push(`${course.code} — ${course.name}`);
+      kickerParts.push(section.label);
+
+      const fullscreenBtn = el(
+        "button",
+        {
+          className: "btn btn-header btn-sm",
+          type: "button",
+          "aria-label": "ملء الشاشة",
+          onClick: () => {
+            const full = dialog.classList.toggle("is-fullscreen");
+            fullscreenBtn.replaceChildren(
+              createIcon(full ? "compress" : "expand"),
+              full ? "تصغير" : "تكبير"
+            );
+          }
+        },
+        createIcon("expand"),
+        "تكبير"
+      );
+
+      const closeBtn = el(
+        "button",
+        {
+          className: "btn btn-danger btn-sm",
+          type: "button",
+          id: "viewer-close-btn",
+          onClick: closeViewer
+        },
+        createIcon("close"),
+        "إغلاق"
+      );
+
+      const header = el(
+        "div",
+        { className: "viewer-header" },
+        el(
+          "div",
+          { className: "viewer-title-wrap" },
+          el("div", { className: "viewer-kicker" }, kickerParts.join(" • ")),
+          el("h3", { className: "viewer-title" }, item.title)
+        ),
+        el("div", { className: "viewer-actions" }, fullscreenBtn, closeBtn)
+      );
+
+      const isVideo = target && target.mode === "video";
+      const stage = el("div", {
+        className: `viewer-stage ${isVideo ? "is-video" : "is-doc"}`
+      });
+
+      if (!target) {
+        stage.appendChild(
+          el(
+            "div",
+            { className: "viewer-error" },
+            el("p", null, "الرابط المحفوظ لهذا العنصر غير صالح للعرض داخل المنصة.")
+          )
+        );
+      } else {
+        const loading = el(
+          "div",
+          { className: "viewer-loading" },
+          el("div", { className: "spinner", "aria-hidden": "true" }),
+          el("span", null, "جاري تجهيز العرض داخل المنصة...")
+        );
+
+        const frameHost = el("div", { className: "viewer-frame-host" });
+        const iframe = document.createElement("iframe");
+        iframe.title = item.title;
+        iframe.loading = "eager";
+        iframe.setAttribute("referrerpolicy", isVideo ? "strict-origin-when-cross-origin" : "no-referrer");
+
+        if (isVideo) {
+          iframe.setAttribute(
+            "allow",
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          );
+          iframe.setAttribute("allowfullscreen", "true");
+        } else if (item.section === "quizzes") {
+          // Sandboxed quiz iframe: no allow-top-navigation so the parent page can never reload or navigate away.
+          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+        } else {
+          // Embedded document preview: keeps user inside the app and blocks top-level navigation.
+          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+        }
+
+        const markLoaded = () => stage.classList.add("is-loaded");
+        iframe.addEventListener("load", markLoaded);
+        setTimeout(markLoaded, 2600);
+
+        iframe.setAttribute("src", target.src);
+        frameHost.appendChild(iframe);
+        stage.append(loading, frameHost);
+      }
+
+      dialog.append(header, stage);
+
+      const backdrop = el(
+        "div",
+        {
+          className: "modal-backdrop",
+          onClick: (ev) => {
+            if (ev.target === backdrop) closeViewer();
+          }
+        },
+        dialog
+      );
+
+      dom.viewerRoot.replaceChildren(backdrop);
+      dom.viewerRoot.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+      closeBtn.focus();
+    }
+
+    /* ============================================================
+       11. Modals System (Admin-Only Forms & Confirmation Dialogs)
+       ============================================================ */
+    let activeModalCleanup = null;
+
+    function closeModal() {
+      dom.modalRoot.replaceChildren();
+      dom.modalRoot.classList.add("hidden");
+      if (!state.activeViewerItem) {
+        document.body.classList.remove("modal-open");
+      }
+      state.adminDrawerOpen = false;
+      if (typeof activeModalCleanup === "function") {
+        const fn = activeModalCleanup;
+        activeModalCleanup = null;
+        fn();
+      }
+    }
+
+    function mountModal(dialogCard, onClose = null) {
+      closeModal();
+      activeModalCleanup = onClose;
+      const backdrop = el(
+        "div",
+        {
+          className: "modal-backdrop",
+          onClick: (ev) => {
+            if (ev.target === backdrop) closeModal();
+          }
+        },
+        dialogCard
+      );
+      dom.modalRoot.replaceChildren(backdrop);
+      dom.modalRoot.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+    }
+
+    function openConfirmModal({ title, message, warning, checkboxLabel, checkboxDefault = true, confirmLabel = "تأكيد الحذف", onConfirm }) {
+      if (!requireAdmin()) return;
+
+      let checkboxEl = null;
+      const bodyChildren = [el("p", { style: "margin:0; font-size:0.96rem; color:var(--capri);" }, message)];
+
+      if (warning) {
+        bodyChildren.push(
+          el("div", { className: "status-banner status-err" }, warning)
+        );
+      }
+
+      if (checkboxLabel) {
+        checkboxEl = el("input", {
+          type: "checkbox",
+          checked: checkboxDefault
+        });
+        bodyChildren.push(
+          el("label", { className: "checkbox-row" }, checkboxEl, el("span", null, checkboxLabel))
+        );
+      }
+
+      const confirmBtn = el(
+        "button",
+        {
+          type: "button",
+          className: "btn btn-danger",
+          onClick: async () => {
+            confirmBtn.disabled = true;
+            cancelBtn.disabled = true;
+            const checked = checkboxEl ? checkboxEl.checked : false;
+            try {
+              const ok = await onConfirm(checked);
+              if (ok !== false) closeModal();
+            } finally {
+              confirmBtn.disabled = false;
+              cancelBtn.disabled = false;
+            }
+          }
+        },
+        confirmLabel
+      );
+
+      const cancelBtn = el(
+        "button",
+        { type: "button", className: "btn btn-outline", onClick: closeModal },
+        "إلغاء"
+      );
+
+      const card = el(
+        "div",
+        { className: "dialog-card dialog-sm", role: "alertdialog", "aria-modal": "true", "aria-label": title },
+        el(
+          "div",
+          { className: "dialog-head" },
+          el("h3", null, title),
+          el("button", { type: "button", className: "btn btn-header btn-icon", "aria-label": "إغلاق", onClick: closeModal }, createIcon("close"))
+        ),
+        el("div", { className: "dialog-body" }, ...bodyChildren),
+        el("div", { className: "dialog-foot" }, cancelBtn, confirmBtn)
+      );
+
+      mountModal(card);
+      cancelBtn.focus();
+    }
+
+    function openCourseFormModal(course = null) {
+      if (!requireAdmin()) return;
+      const isEdit = Boolean(course);
+
+      const codeInput = el("input", {
+        id: "course-code-input",
+        type: "text",
+        className: "form-control ltr",
+        required: true,
+        maxlength: "30",
+        placeholder: "ANS 101",
+        value: course ? course.code : ""
+      });
+
+      const nameInput = el("input", {
+        id: "course-name-input",
+        type: "text",
+        className: "form-control",
+        required: true,
+        maxlength: "120",
+        placeholder: "حيوان زراعي",
+        value: course ? course.name : ""
+      });
+
+      const orderInput = el("input", {
+        id: "course-order-input",
+        type: "number",
+        min: "0",
+        step: "1",
+        className: "form-control ltr",
+        placeholder: "1",
+        value: course && course.order !== 9999 ? String(course.order) : ""
+      });
+
+      const descInput = el("textarea", {
+        id: "course-desc-input",
+        className: "form-control",
+        maxlength: "400",
+        placeholder: "وصف مختصر للمادة الدراسية (اختياري)"
+      });
+      descInput.value = course ? course.description : "";
+
+      const submitBtn = el(
+        "button",
+        { type: "submit", className: "btn btn-primary" },
+        isEdit ? "حفظ التعديلات" : "إضافة المادة"
+      );
+
+      const form = el(
+        "form",
+        {
+          onSubmit: async (ev) => {
+            ev.preventDefault();
+            submitBtn.disabled = true;
+            try {
+              const ok = await saveCourseRecord(course ? course.id : null, {
+                code: codeInput.value,
+                name: nameInput.value,
+                order: orderInput.value,
+                description: descInput.value
+              });
+              if (ok) closeModal();
+            } finally {
+              submitBtn.disabled = false;
+            }
+          }
+        },
+        el(
+          "div",
+          { className: "dialog-body" },
+          el(
+            "div",
+            { className: "form-grid-2" },
+            el("div", { className: "form-field" }, el("label", { for: "course-code-input" }, "كود المادة *"), codeInput),
+            el("div", { className: "form-field" }, el("label", { for: "course-order-input" }, "ترتيب العرض (اختياري)"), orderInput)
+          ),
+          el("div", { className: "form-field" }, el("label", { for: "course-name-input" }, "اسم المادة *"), nameInput),
+          el("div", { className: "form-field" }, el("label", { for: "course-desc-input" }, "وصف مختصر"), descInput)
+        ),
+        el(
+          "div",
+          { className: "dialog-foot" },
+          el("button", { type: "button", className: "btn btn-outline", onClick: closeModal }, "إلغاء"),
+          submitBtn
+        )
+      );
+
+      const card = el(
+        "div",
+        { className: "dialog-card", role: "dialog", "aria-modal": "true", "aria-label": isEdit ? "تعديل مادة" : "إضافة مادة جديدة" },
+        el(
+          "div",
+          { className: "dialog-head" },
+          el("h3", null, isEdit ? "تعديل المادة الدراسية" : "إضافة مادة جديدة"),
+          el("button", { type: "button", className: "btn btn-header btn-icon", "aria-label": "إغلاق", onClick: closeModal }, createIcon("close"))
+        ),
+        form
+      );
+
+      mountModal(card);
+      nameInput.focus();
+    }
+
+    function openItemFormModal({ item = null, defaultCourseId = null, defaultSection = null } = {}) {
+      if (!requireAdmin()) return;
+      if (state.courses.length === 0) {
+        showToast("أضف مادة دراسية أولًا قبل إضافة المحتوى.", "err");
+        openCourseFormModal();
+        return;
+      }
+
+      const isEdit = Boolean(item);
+      const selectedCourse = item ? item.courseId : (defaultCourseId || state.selectedCourseId || state.courses[0].id);
+      const selectedSection = item ? item.section : (defaultSection || state.activeSection || "lectures");
+
+      const courseSelect = el("select", { id: "item-course-select", className: "form-control", required: true });
+      for (const c of state.courses) {
+        const opt = el("option", { value: c.id }, `${c.code} — ${c.name}`);
+        if (c.id === selectedCourse) opt.selected = true;
+        courseSelect.appendChild(opt);
+      }
+
+      const sectionSelect = el("select", { id: "item-section-select", className: "form-control", required: true });
+      for (const s of SECTIONS) {
+        const opt = el("option", { value: s.id }, s.label);
+        if (s.id === selectedSection) opt.selected = true;
+        sectionSelect.appendChild(opt);
+      }
+
+      const kindSelect = el("select", { id: "item-kind-select", className: "form-control" });
+      const initialKind = item ? item.kind : inferKindFromUrl("", selectedSection);
+      for (const k of KIND_OPTIONS) {
+        const opt = el("option", { value: k.value }, k.label);
+        if (k.value === initialKind) opt.selected = true;
+        kindSelect.appendChild(opt);
+      }
+
+      const titleInput = el("input", {
+        id: "item-title-input",
+        type: "text",
+        className: "form-control",
+        required: true,
+        maxlength: "160",
+        placeholder: "مثال: المحاضرة الأولى — حيوان زراعي",
+        value: item ? item.title : ""
+      });
+
+      const urlInput = el("input", {
+        id: "item-url-input",
+        type: "url",
+        className: "form-control ltr",
+        required: true,
+        placeholder: "https://...",
+        value: item ? item.url : ""
+      });
+
+      const urlHint = el("div", { className: "form-hint" }, "يدعم روابط يوتيوب وروابط المعاينة المدمجة تلقائيًا.");
+
+      const orderInput = el("input", {
+        id: "item-order-input",
+        type: "number",
+        min: "0",
+        step: "1",
+        className: "form-control ltr",
+        placeholder: "1",
+        value: item && item.order !== 9999 ? String(item.order) : ""
+      });
+
+      const descInput = el("textarea", {
+        id: "item-desc-input",
+        className: "form-control",
+        maxlength: "360",
+        placeholder: "ملاحظة أو وصف مختصر (اختياري)"
+      });
+      descInput.value = item ? item.description : "";
+
+      const updateUrlHint = () => {
+        const raw = urlInput.value.trim();
+        if (!raw) {
+          urlHint.className = "form-hint";
+          urlHint.textContent = "يدعم روابط يوتيوب وروابط المعاينة المدمجة تلقائيًا.";
+          return;
+        }
+        if (extractYouTubeId(raw)) {
+          urlHint.className = "form-hint ok";
+          urlHint.textContent = "تم التعرف على فيديو يوتيوب — سيُعرض مدمجًا دون مغادرة المنصة.";
+          if (!isEdit) kindSelect.value = "video";
+        } else if (extractDrivePreviewUrl(raw)) {
+          urlHint.className = "form-hint ok";
+          urlHint.textContent = "تم التعرف على رابط معاينة مدمج — سيُفتح داخل عارض المنصة.";
+          if (!isEdit && sectionSelect.value !== "quizzes") kindSelect.value = "drive";
+        } else if (isSafeHttpUrl(raw)) {
+          urlHint.className = "form-hint";
+          urlHint.textContent = "سيتم عرض الرابط داخل العارض المدمج بالمنصة.";
+        } else {
+          urlHint.className = "form-hint warn";
+          urlHint.textContent = "يرجى التأكد من أن الرابط يبدأ بـ https:// أو http://.";
+        }
+      };
+
+      urlInput.addEventListener("input", updateUrlHint);
+      if (!isEdit) {
+        sectionSelect.addEventListener("change", () => {
+          if (!urlInput.value.trim()) {
+            kindSelect.value = inferKindFromUrl("", sectionSelect.value);
+          }
+        });
+      }
+      updateUrlHint();
+
+      const submitBtn = el(
+        "button",
+        { type: "submit", className: "btn btn-primary" },
+        isEdit ? "حفظ التعديلات" : "إضافة العنصر"
+      );
+
+      const form = el(
+        "form",
+        {
+          onSubmit: async (ev) => {
+            ev.preventDefault();
+            submitBtn.disabled = true;
+            try {
+              const ok = await saveItemRecord(item ? item.id : null, {
+                courseId: courseSelect.value,
+                section: sectionSelect.value,
+                kind: kindSelect.value,
+                title: titleInput.value,
+                url: urlInput.value,
+                order: orderInput.value,
+                description: descInput.value
+              });
+              if (ok) closeModal();
+            } finally {
+              submitBtn.disabled = false;
+            }
+          }
+        },
+        el(
+          "div",
+          { className: "dialog-body" },
+          el(
+            "div",
+            { className: "form-grid-2" },
+            el("div", { className: "form-field" }, el("label", { for: "item-course-select" }, "المادة *"), courseSelect),
+            el("div", { className: "form-field" }, el("label", { for: "item-section-select" }, "القسم *"), sectionSelect)
+          ),
+          el("div", { className: "form-field" }, el("label", { for: "item-title-input" }, "عنوان العنصر *"), titleInput),
+          el(
+            "div",
+            { className: "form-field" },
+            el("label", { for: "item-url-input" }, "الرابط *"),
+            urlInput,
+            urlHint
+          ),
+          el(
+            "div",
+            { className: "form-grid-2" },
+            el("div", { className: "form-field" }, el("label", { for: "item-kind-select" }, "نوع العرض"), kindSelect),
+            el("div", { className: "form-field" }, el("label", { for: "item-order-input" }, "الترتيب (اختياري)"), orderInput)
+          ),
+          el("div", { className: "form-field" }, el("label", { for: "item-desc-input" }, "وصف مختصر"), descInput)
+        ),
+        el(
+          "div",
+          { className: "dialog-foot" },
+          el("button", { type: "button", className: "btn btn-outline", onClick: closeModal }, "إلغاء"),
+          submitBtn
+        )
+      );
+
+      const card = el(
+        "div",
+        { className: "dialog-card", role: "dialog", "aria-modal": "true", "aria-label": isEdit ? "تعديل عنصر" : "إضافة عنصر جديد" },
+        el(
+          "div",
+          { className: "dialog-head" },
+          el("h3", null, isEdit ? "تعديل بيانات العنصر" : "إضافة عنصر جديد"),
+          el("button", { type: "button", className: "btn btn-header btn-icon", "aria-label": "إغلاق", onClick: closeModal }, createIcon("close"))
+        ),
+        form
+      );
+
+      mountModal(card);
+      titleInput.focus();
+    }
+
+    function promptDeleteCourse(course) {
+      if (!requireAdmin() || !course) return;
+      const relatedCount = state.items.filter((it) => it.courseId === course.id).length;
+      openConfirmModal({
+        title: "تأكيد حذف المادة",
+        message: `هل تريد حذف المادة "${course.code} — ${course.name}" نهائيًا؟`,
+        warning: relatedCount > 0
+          ? `تنبيه: توجد ${relatedCount} عناصر مرتبطة بهذه المادة.`
+          : "لا توجد عناصر مرتبطة بهذه المادة حاليًا.",
+        checkboxLabel: relatedCount > 0
+          ? `حذف جميع العناصر التابعة لهذه المادة أيضًا (${relatedCount} عنصر)`
+          : null,
+        checkboxDefault: true,
+        confirmLabel: "حذف المادة",
+        onConfirm: async (deleteChildren) => deleteCourseRecord(course.id, deleteChildren)
+      });
+    }
+
+    function promptDeleteItem(item) {
+      if (!requireAdmin() || !item) return;
+      const sec = SECTION_MAP[item.section];
+      openConfirmModal({
+        title: "تأكيد حذف العنصر",
+        message: `هل تريد حذف "${item.title}" من قسم ${sec ? sec.label : ""} نهائيًا؟`,
+        confirmLabel: "حذف العنصر",
+        onConfirm: async () => deleteItemRecord(item.id)
+      });
+    }
+
+    let adminDrawerBodyEl = null;
+
+    function renderAdminDrawerContent() {
+      if (!isAdminUser(state.user) || !adminDrawerBodyEl) return;
+
+      const courseMap = new Map(state.courses.map((c) => [c.id, c]));
+      const countBySec = Object.fromEntries(SECTIONS.map((s) => [s.id, 0]));
+      for (const it of state.items) {
+        countBySec[it.section] = (countBySec[it.section] || 0) + 1;
+      }
+
+      const seedBtn = el(
+        "button",
+        {
+          type: "button",
+          className: "btn btn-accent btn-sm",
+          onClick: async () => {
+            seedBtn.disabled = true;
+            try {
+              await seedInitialData();
+            } finally {
+              seedBtn.disabled = false;
+            }
+          }
+        },
+        createIcon("seed"),
+        "إدراج بيانات البداية"
+      );
+
+      const seedCallout = el(
+        "div",
+        { className: "seed-callout" },
+        el(
+          "div",
+          null,
+          el("strong", { style: "color:var(--capri);" }, "بيانات البداية (ANS 101 — حيوان زراعي)"),
+          el("p", null, "يدرج مادة حيوان زراعي والمحاضرة والملخص والاختبار وامتحان 2025 مع منع التكرار وإمكانية التعديل أو الحذف لاحقًا.")
+        ),
+        seedBtn
+      );
+
+      const statsGrid = el(
+        "div",
+        { className: "admin-stats-grid" },
+        el("div", { className: "admin-stat-box" }, el("strong", null, String(state.courses.length)), el("span", null, "المواد")),
+        ...SECTIONS.map((s) =>
+          el("div", { className: "admin-stat-box" }, el("strong", null, String(countBySec[s.id] || 0)), el("span", null, s.label))
+        )
+      );
+
+      // Courses management list
+      const coursesList = el("div", { className: "admin-list" });
+      if (state.courses.length === 0) {
+        coursesList.appendChild(
+          el("p", { style: "margin:0; color:var(--muted); font-size:0.9rem;" }, "لا توجد مواد مسجلة بعد.")
+        );
+      } else {
+        for (const c of state.courses) {
+          const itemCount = state.items.filter((it) => it.courseId === c.id).length;
+          coursesList.appendChild(
+            el(
+              "div",
+              { className: "admin-row" },
+              el(
+                "div",
+                { className: "admin-row-info" },
+                el("div", { className: "admin-row-title" }, `${c.code} — ${c.name}`),
+                el("div", { className: "admin-row-sub" }, `عدد العناصر التابعة: ${itemCount}`)
+              ),
+              el(
+                "div",
+                { className: "admin-row-actions" },
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-outline btn-sm",
+                    onClick: () => openItemFormModal({ defaultCourseId: c.id })
+                  },
+                  createIcon("plus"),
+                  "عنصر"
+                ),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-outline btn-sm",
+                    onClick: () => openCourseFormModal(c)
+                  },
+                  createIcon("edit"),
+                  "تعديل"
+                ),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-danger-outline btn-sm",
+                    onClick: () => promptDeleteCourse(c)
+                  },
+                  createIcon("trash"),
+                  "حذف"
+                )
+              )
+            )
+          );
+        }
+      }
+
+      const coursesBlock = el(
+        "div",
+        { className: "admin-section-block" },
+        el(
+          "div",
+          { className: "admin-section-block-head" },
+          el("h4", null, "إدارة المواد الدراسية"),
+          el(
+            "button",
+            { type: "button", className: "btn btn-primary btn-sm", onClick: () => openCourseFormModal() },
+            createIcon("plus"),
+            "إضافة مادة"
+          )
+        ),
+        coursesList
+      );
+
+      // Items filter + list
+      const courseFilter = el("select", { className: "form-control", "aria-label": "تصفية حسب المادة" });
+      courseFilter.appendChild(el("option", { value: "all" }, "كل المواد"));
+      for (const c of state.courses) {
+        const opt = el("option", { value: c.id }, `${c.code} — ${c.name}`);
+        if (state.adminFilterCourse === c.id) opt.selected = true;
+        courseFilter.appendChild(opt);
+      }
+      courseFilter.addEventListener("change", () => {
+        state.adminFilterCourse = courseFilter.value;
+        renderAdminDrawerContent();
+      });
+
+      const secFilter = el("select", { className: "form-control", "aria-label": "تصفية حسب القسم" });
+      secFilter.appendChild(el("option", { value: "all" }, "كل الأقسام"));
+      for (const s of SECTIONS) {
+        const opt = el("option", { value: s.id }, s.label);
+        if (state.adminFilterSection === s.id) opt.selected = true;
+        secFilter.appendChild(opt);
+      }
+      secFilter.addEventListener("change", () => {
+        state.adminFilterSection = secFilter.value;
+        renderAdminDrawerContent();
+      });
+
+      const filteredItems = state.items.filter((it) => {
+        if (state.adminFilterCourse !== "all" && it.courseId !== state.adminFilterCourse) return false;
+        if (state.adminFilterSection !== "all" && it.section !== state.adminFilterSection) return false;
+        return true;
+      });
+
+      const itemsList = el("div", { className: "admin-list" });
+      if (filteredItems.length === 0) {
+        itemsList.appendChild(
+          el("p", { style: "margin:0; color:var(--muted); font-size:0.9rem;" }, "لا توجد عناصر مطابقة للفلتر الحالي.")
+        );
+      } else {
+        for (const it of filteredItems) {
+          const course = courseMap.get(it.courseId);
+          const sec = SECTION_MAP[it.section];
+          itemsList.appendChild(
+            el(
+              "div",
+              { className: "admin-row" },
+              el(
+                "div",
+                { className: "admin-row-info" },
+                el("div", { className: "admin-row-title" }, it.title),
+                el(
+                  "div",
+                  { className: "admin-row-sub" },
+                  `${course ? `${course.code} — ${course.name}` : "مادة محذوفة"} • ${sec ? sec.label : ""}`
+                )
+              ),
+              el(
+                "div",
+                { className: "admin-row-actions" },
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-outline btn-sm",
+                    onClick: (ev) => openViewer(it, ev.currentTarget)
+                  },
+                  "معاينة"
+                ),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-outline btn-sm",
+                    onClick: () => openItemFormModal({ item: it })
+                  },
+                  createIcon("edit"),
+                  "تعديل"
+                ),
+                el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-danger-outline btn-sm",
+                    onClick: () => promptDeleteItem(it)
+                  },
+                  createIcon("trash"),
+                  "حذف"
+                )
+              )
+            )
+          );
+        }
+      }
+
+      const itemsBlock = el(
+        "div",
+        { className: "admin-section-block" },
+        el(
+          "div",
+          { className: "admin-section-block-head" },
+          el("h4", null, "إدارة المحتوى والعناصر"),
+          el(
+            "button",
+            {
+              type: "button",
+              className: "btn btn-primary btn-sm",
+              onClick: () =>
+                openItemFormModal({
+                  defaultCourseId: state.adminFilterCourse !== "all" ? state.adminFilterCourse : state.selectedCourseId,
+                  defaultSection: state.adminFilterSection !== "all" ? state.adminFilterSection : state.activeSection
+                })
+            },
+            createIcon("plus"),
+            "إضافة عنصر"
+          )
+        ),
+        el("div", { className: "admin-filters" }, courseFilter, secFilter),
+        itemsList
+      );
+
+      adminDrawerBodyEl.replaceChildren(statsGrid, seedCallout, coursesBlock, itemsBlock);
+    }
+
+    function openAdminDrawer() {
+      if (!requireAdmin()) return;
+      adminDrawerBodyEl = el("div", { className: "dialog-body" });
+
+      const card = el(
+        "div",
+        { className: "dialog-card dialog-wide", role: "dialog", "aria-modal": "true", "aria-label": "لوحة إدارة المنصة" },
+        el(
+          "div",
+          { className: "dialog-head" },
+          el("h3", null, "لوحة إدارة المنصة"),
+          el("button", { type: "button", className: "btn btn-header btn-icon", "aria-label": "إغلاق", onClick: closeModal }, createIcon("close"))
+        ),
+        adminDrawerBodyEl,
+        el(
+          "div",
+          { className: "dialog-foot" },
+          el("button", { type: "button", className: "btn btn-outline", onClick: closeModal }, "إغلاق")
+        )
+      );
+
+      mountModal(card, () => {
+        adminDrawerBodyEl = null;
+      });
+      state.adminDrawerOpen = true;
+      renderAdminDrawerContent();
+    }
+
+    /* ============================================================
+       12. Main View Renderers
+       ============================================================ */
+    function renderHeader() {
+      const user = state.user;
+      if (!user) {
+        dom.userControls.classList.add("hidden");
+        dom.headerAdminSlot.replaceChildren();
+        return;
+      }
+
+      const admin = isAdminUser(user);
+      dom.userControls.classList.remove("hidden");
+      dom.userEmail.textContent = user.email || "";
+      dom.roleBadge.textContent = admin ? "أدمن" : "طالب";
+      dom.roleBadge.className = `badge ${admin ? "badge-admin" : "badge-student"}`;
+
+      // Admin controls are dynamically mounted ONLY for admin; removed completely for students.
+      dom.headerAdminSlot.replaceChildren();
+      if (admin) {
+        dom.headerAdminSlot.appendChild(
+          el(
+            "button",
+            {
+              type: "button",
+              id: "open-admin-btn",
+              className: "btn btn-header-admin btn-sm",
+              onClick: openAdminDrawer
+            },
+            createIcon("settings"),
+            "لوحة الإدارة"
+          )
+        );
+      }
+    }
+
+    function renderCoursesView() {
+      const admin = isAdminUser(state.user);
+
+      // Search box appears cleanly when there are multiple courses
+      dom.coursesSearchWrap.replaceChildren();
+      if (state.courses.length > 1) {
+        dom.coursesSearchWrap.classList.remove("hidden");
+        const input = el("input", {
+          type: "search",
+          placeholder: "ابحث باسم المادة أو الكود...",
+          "aria-label": "بحث في المواد الدراسية",
+          value: state.coursesQuery
+        });
+        input.addEventListener("input", () => {
+          state.coursesQuery = input.value;
+          renderCoursesGridOnly();
+        });
+        dom.coursesSearchWrap.append(createIcon("search"), input);
+      } else {
+        dom.coursesSearchWrap.classList.add("hidden");
+      }
+
+      // Admin quick toolbar (completely absent for students)
+      dom.coursesAdminBarSlot.replaceChildren();
+      if (admin) {
+        const seedBtn = el(
+          "button",
+          {
+            type: "button",
+            className: "btn btn-accent btn-sm",
+            id: "quick-seed-btn",
+            onClick: async () => {
+              seedBtn.disabled = true;
+              try { await seedInitialData(); } finally { seedBtn.disabled = false; }
+            }
+          },
+          createIcon("seed"),
+          "إدراج بيانات البداية"
+        );
+        dom.coursesAdminBarSlot.appendChild(
+          el(
+            "div",
+            { className: "admin-bar" },
+            el("div", { className: "admin-bar-label" }, createIcon("shield"), "وضع الأدمن — تحكم كامل بالمواد والمحتوى"),
+            el(
+              "div",
+              { className: "admin-bar-actions" },
+              el(
+                "button",
+                { type: "button", className: "btn btn-primary btn-sm", id: "add-course-btn", onClick: () => openCourseFormModal() },
+                createIcon("plus"),
+                "إضافة مادة جديدة"
+              ),
+              el(
+                "button",
+                { type: "button", className: "btn btn-outline btn-sm", onClick: () => openItemFormModal() },
+                createIcon("plus"),
+                "إضافة عنصر"
+              ),
+              seedBtn
+            )
+          )
+        );
+      }
+
+      renderCoursesGridOnly();
+    }
+
+    function renderCoursesGridOnly() {
+      const admin = isAdminUser(state.user);
+
+      if (state.loadingData && !state.dataLoaded) {
+        dom.coursesContent.replaceChildren(
+          el("div", { className: "loading-panel" }, el("div", { className: "spinner" }), "جاري تحميل المواد الدراسية...")
+        );
+        return;
+      }
+
+      if (state.loadError) {
+        dom.coursesContent.replaceChildren(
+          el(
+            "div",
+            { className: "empty-state" },
+            el("div", { className: "empty-state-icon" }, createIcon("archive")),
+            el("h4", null, "تعذر تحميل المواد"),
+            el("p", null, state.loadError),
+            el(
+              "button",
+              { type: "button", className: "btn btn-primary", onClick: () => loadPlatformData(true) },
+              "إعادة المحاولة"
+            )
+          )
+        );
+        return;
+      }
+
+      const q = state.coursesQuery.trim().toLowerCase();
+      const filtered = state.courses.filter((c) => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q);
+      });
+
+      if (state.courses.length === 0) {
+        const actions = [];
+        if (admin) {
+          actions.push(
+            el(
+              "button",
+              { type: "button", className: "btn btn-primary", onClick: () => openCourseFormModal() },
+              createIcon("plus"),
+              "إضافة أول مادة"
+            ),
+            el(
+              "button",
+              { type: "button", className: "btn btn-accent", onClick: seedInitialData },
+              createIcon("seed"),
+              "إدراج مادة حيوان زراعي (ANS 101)"
+            )
+          );
+        }
+        dom.coursesContent.replaceChildren(
+          el(
+            "div",
+            { className: "empty-state" },
+            el("div", { className: "empty-state-icon" }, createIcon("book")),
+            el("h4", null, "لا توجد مواد دراسية متاحة بعد"),
+            el("p", null, admin ? "يمكنك إضافة مادة جديدة أو إدراج بيانات البداية بضغطة واحدة." : "سيتم نشر المواد الدراسية قريبًا."),
+            actions.length ? el("div", { style: "display:flex; gap:10px; justify-content:center; flex-wrap:wrap;" }, ...actions) : null
+          )
+        );
+        return;
+      }
+
+      if (filtered.length === 0) {
+        dom.coursesContent.replaceChildren(
+          el(
+            "div",
+            { className: "empty-state" },
+            el("h4", null, "لا توجد نتائج مطابقة"),
+            el("p", null, "جرّب البحث بكلمة أو كود مادة مختلف.")
+          )
+        );
+        return;
+      }
+
+      const grid = el("div", { className: "courses-grid" });
+      for (const course of filtered) {
+        const courseItems = state.items.filter((it) => it.courseId === course.id);
+        const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, 0]));
+        for (const it of courseItems) {
+          counts[it.section] = (counts[it.section] || 0) + 1;
+        }
+
+        const openCourse = () => {
+          state.selectedCourseId = course.id;
+          state.activeSection = "lectures";
+          state.itemsQuery = "";
+          writeRouteToHash(course.id, "lectures");
+          renderApp();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        const adminBtns = admin
+          ? el(
+              "div",
+              { className: "course-admin-btns" },
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "btn btn-outline btn-icon",
+                  title: "تعديل المادة",
+                  "aria-label": `تعديل ${course.name}`,
+                  onClick: () => openCourseFormModal(course)
+                },
+                createIcon("edit")
+              ),
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "btn btn-danger-outline btn-icon",
+                  title: "حذف المادة",
+                  "aria-label": `حذف ${course.name}`,
+                  onClick: () => promptDeleteCourse(course)
+                },
+                createIcon("trash")
+              )
+            )
+          : null;
+
+        grid.appendChild(
+          el(
+            "article",
+            { className: "course-card" },
+            el(
+              "div",
+              { className: "course-card-head" },
+              el("span", { className: "course-code" }, course.code),
+              el("h3", { className: "course-card-title" }, course.name)
+            ),
+            el(
+              "div",
+              { className: "course-card-body" },
+              course.description ? el("p", { className: "course-card-desc" }, course.description) : null,
+              el(
+                "div",
+                { className: "course-stats" },
+                ...SECTIONS.map((sec) =>
+                  el(
+                    "div",
+                    { className: "course-stat" },
+                    el("span", null, sec.label),
+                    el("strong", null, String(counts[sec.id] || 0))
+                  )
+                )
+              )
+            ),
+            el(
+              "div",
+              { className: "course-card-foot" },
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "btn btn-primary btn-sm",
+                  onClick: openCourse
+                },
+                "فتح المادة",
+                createIcon("forward")
+              ),
+              adminBtns
+            )
+          )
+        );
+      }
+
+      dom.coursesContent.replaceChildren(grid);
+    }
+
+    function renderCourseDetailView() {
+      const course = state.courses.find((c) => c.id === state.selectedCourseId);
+      if (!course) {
+        state.selectedCourseId = null;
+        writeRouteToHash(null, "lectures", true);
+        renderApp();
+        return;
+      }
+
+      const admin = isAdminUser(state.user);
+      const courseItems = state.items.filter((it) => it.courseId === course.id);
+      const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, 0]));
+      for (const it of courseItems) {
+        counts[it.section] = (counts[it.section] || 0) + 1;
+      }
+
+      dom.breadcrumbCourseLabel.textContent = `${course.code} — ${course.name}`;
+
+      // Hero banner
+      const heroActions = admin
+        ? el(
+            "div",
+            { className: "course-hero-actions" },
+            el(
+              "button",
+              {
+                type: "button",
+                className: "btn btn-header-admin btn-sm",
+                id: "hero-add-item-btn",
+                onClick: () => openItemFormModal({ defaultCourseId: course.id, defaultSection: state.activeSection })
+              },
+              createIcon("plus"),
+              "إضافة محتوى"
+            ),
+            el(
+              "button",
+              {
+                type: "button",
+                className: "btn btn-header btn-sm",
+                onClick: () => openCourseFormModal(course)
+              },
+              createIcon("edit"),
+              "تعديل المادة"
+            ),
+            el(
+              "button",
+              {
+                type: "button",
+                className: "btn btn-danger btn-sm",
+                onClick: () => promptDeleteCourse(course)
+              },
+              createIcon("trash"),
+              "حذف المادة"
+            )
+          )
+        : null;
+
+      dom.courseHeroSlot.replaceChildren(
+        el(
+          "div",
+          { className: "course-hero" },
+          el(
+            "div",
+            { className: "course-hero-main" },
+            el("span", { className: "course-code" }, course.code),
+            el("h2", null, course.name),
+            course.description ? el("p", null, course.description) : null
+          ),
+          heroActions
+        )
+      );
+
+      // 4 completely separated section tabs
+      dom.sectionTabsSlot.replaceChildren();
+      for (const sec of SECTIONS) {
+        const active = sec.id === state.activeSection;
+        dom.sectionTabsSlot.appendChild(
+          el(
+            "button",
+            {
+              type: "button",
+              role: "tab",
+              id: `tab-${sec.id}`,
+              "aria-selected": active ? "true" : "false",
+              className: `section-tab ${active ? "active" : ""}`,
+              onClick: () => {
+                state.activeSection = sec.id;
+                state.itemsQuery = "";
+                writeRouteToHash(course.id, sec.id);
+                renderCourseDetailView();
+              }
+            },
+            el(
+              "span",
+              { className: "section-tab-main" },
+              el("span", { className: "section-tab-icon" }, createIcon(sec.icon)),
+              el("span", { className: "section-tab-title" }, sec.label)
+            ),
+            el("span", { className: "section-tab-count" }, String(counts[sec.id] || 0))
+          )
+        );
+      }
+
+      renderSectionPanel(course, courseItems);
+    }
+
+    function renderSectionPanel(course, courseItems) {
+      const admin = isAdminUser(state.user);
+      const sec = SECTION_MAP[state.activeSection] || SECTIONS[0];
+      const sectionItems = courseItems.filter((it) => it.section === sec.id);
+
+      const controls = [];
+      if (sectionItems.length > 2) {
+        const searchInput = el("input", {
+          type: "search",
+          placeholder: `ابحث في ${sec.label}...`,
+          "aria-label": `بحث في ${sec.label}`,
+          value: state.itemsQuery
+        });
+        searchInput.addEventListener("input", () => {
+          state.itemsQuery = searchInput.value;
+          renderSectionItemsOnly(sec, sectionItems, itemsHost);
+        });
+        controls.push(el("div", { className: "search-box" }, createIcon("search"), searchInput));
+      }
+
+      if (admin) {
+        controls.push(
+          el(
+            "button",
+            {
+              type: "button",
+              className: "btn btn-primary btn-sm",
+              onClick: () => openItemFormModal({ defaultCourseId: course.id, defaultSection: sec.id })
+            },
+            createIcon("plus"),
+            `إضافة في ${sec.label}`
+          )
+        );
+      }
+
+      const itemsHost = el("div");
+      renderSectionItemsOnly(sec, sectionItems, itemsHost);
+
+      dom.sectionPanelSlot.setAttribute("aria-labelledby", `tab-${sec.id}`);
+      dom.sectionPanelSlot.replaceChildren(
+        el(
+          "div",
+          { className: "section-panel-head" },
+          el(
+            "div",
+            null,
+            el("h3", null, createIcon(sec.icon), sec.label),
+            el("p", null, sec.description)
+          ),
+          controls.length ? el("div", { className: "toolbar-controls" }, ...controls) : null
+        ),
+        itemsHost
+      );
+    }
+
+    function renderSectionItemsOnly(sec, sectionItems, host) {
+      const admin = isAdminUser(state.user);
+      const q = state.itemsQuery.trim().toLowerCase();
+      const filtered = sectionItems.filter((it) => {
+        if (!q) return true;
+        return it.title.toLowerCase().includes(q) || (it.description || "").toLowerCase().includes(q);
+      });
+
+      if (sectionItems.length === 0) {
+        const course = state.courses.find((c) => c.id === state.selectedCourseId);
+        host.replaceChildren(
+          el(
+            "div",
+            { className: "empty-state" },
+            el("div", { className: "empty-state-icon" }, createIcon(sec.icon)),
+            el("h4", null, sec.emptyTitle),
+            el("p", null, sec.emptyDesc),
+            admin && course
+              ? el(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn btn-primary btn-sm",
+                    onClick: () => openItemFormModal({ defaultCourseId: course.id, defaultSection: sec.id })
+                  },
+                  createIcon("plus"),
+                  `إضافة ${sec.shortLabel}`
+                )
+              : null
+          )
+        );
+        return;
+      }
+
+      if (filtered.length === 0) {
+        host.replaceChildren(
+          el(
+            "div",
+            { className: "empty-state" },
+            el("h4", null, "لا توجد نتائج مطابقة"),
+            el("p", null, "جرّب البحث بعنوان مختلف داخل هذا القسم.")
+          )
+        );
+        return;
+      }
+
+      const list = el("div", { className: "items-list" });
+      for (const item of filtered) {
+        // Strict visual cleanliness rules:
+        // - NO Google Drive icon or logo next to summaries/files.
+        // - NO "HTML" word or file-type badge next to interactive quizzes.
+        const openBtn = el(
+          "button",
+          {
+            type: "button",
+            className: "btn btn-primary btn-sm",
+            onClick: (ev) => openViewer(item, ev.currentTarget)
+          },
+          createIcon(sec.icon),
+          sec.openLabel
+        );
+
+        const adminBtns = admin
+          ? el(
+              "div",
+              { className: "item-admin-btns" },
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "btn btn-outline btn-icon",
+                  title: "تعديل",
+                  "aria-label": `تعديل ${item.title}`,
+                  onClick: () => openItemFormModal({ item })
+                },
+                createIcon("edit")
+              ),
+              el(
+                "button",
+                {
+                  type: "button",
+                  className: "btn btn-danger-outline btn-icon",
+                  title: "حذف",
+                  "aria-label": `حذف ${item.title}`,
+                  onClick: () => promptDeleteItem(item)
+                },
+                createIcon("trash")
+              )
+            )
+          : null;
+
+        list.appendChild(
+          el(
+            "article",
+            { className: "item-card" },
+            el(
+              "div",
+              { className: "item-card-top" },
+              el("div", { className: `item-icon sec-${sec.id}` }, createIcon(sec.icon)),
+              el(
+                "div",
+                { className: "item-meta" },
+                el("h4", { className: "item-title" }, item.title),
+                item.description ? el("p", { className: "item-desc" }, item.description) : null
+              )
+            ),
+            el("div", { className: "item-card-foot" }, openBtn, adminBtns)
+          )
+        );
+      }
+
+      host.replaceChildren(list);
+    }
+
+    function renderApp() {
+      dom.loadingView.classList.add("hidden");
+      renderHeader();
+
+      if (!state.user) {
+        dom.authView.classList.remove("hidden");
+        dom.coursesView.classList.add("hidden");
+        dom.courseDetailView.classList.add("hidden");
+        return;
+      }
+
+      dom.authView.classList.add("hidden");
+      if (state.selectedCourseId) {
+        dom.coursesView.classList.add("hidden");
+        dom.courseDetailView.classList.remove("hidden");
+        renderCourseDetailView();
+      } else {
+        dom.courseDetailView.classList.add("hidden");
+        dom.coursesView.classList.remove("hidden");
+        renderCoursesView();
+      }
+    }
+
+    /* ============================================================
+       13. Auth Event Handlers
+       ============================================================ */
+    dom.authForm.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const email = dom.emailInput.value.trim();
+      const pass = dom.passwordInput.value;
+      if (!email || !pass) {
+        setAuthStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور.", "err");
+        return;
+      }
+      setAuthStatus("جاري تسجيل الدخول...", "info");
+      dom.loginBtn.disabled = true;
+      dom.registerBtn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        setAuthStatus("");
+      } catch (err) {
+        console.error("Login failed:", err);
+        setAuthStatus(formatAuthError(err), "err");
+      } finally {
+        dom.loginBtn.disabled = false;
+        dom.registerBtn.disabled = false;
+      }
+    });
+
+    dom.registerBtn.addEventListener("click", async () => {
+      const email = dom.emailInput.value.trim();
+      const pass = dom.passwordInput.value;
+      if (!email || !pass) {
+        setAuthStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور لإنشاء حساب طالب.", "err");
+        return;
+      }
+      if (email.toLowerCase() === ADMIN_EMAIL) {
+        setAuthStatus("لا يمكن إنشاء حساب الأدمن من نموذج الطلاب.", "err");
+        return;
+      }
+      setAuthStatus("جاري إنشاء حساب الطالب...", "info");
+      dom.loginBtn.disabled = true;
+      dom.registerBtn.disabled = true;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        setAuthStatus("");
+        showToast("تم إنشاء حساب الطالب وتسجيل الدخول بنجاح.", "ok");
+      } catch (err) {
+        console.error("Register failed:", err);
+        setAuthStatus(formatAuthError(err), "err");
+      } finally {
+        dom.loginBtn.disabled = false;
+        dom.registerBtn.disabled = false;
+      }
+    });
+
+    dom.logoutBtn.addEventListener("click", async () => {
+      try {
+        closeViewer();
+        closeModal();
+        await signOut(auth);
+        setAuthStatus("تم تسجيل الخروج بنجاح.", "info");
+      } catch (err) {
+        console.error("Logout failed:", err);
+        showToast("تعذر تسجيل الخروج.", "err");
+      }
+    });
+
+    function goHomeToCourses() {
+      if (!state.user) return;
+      state.selectedCourseId = null;
+      state.itemsQuery = "";
+      writeRouteToHash(null, "lectures");
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    dom.brandHomeBtn.addEventListener("click", goHomeToCourses);
+    dom.backToCoursesBtn.addEventListener("click", goHomeToCourses);
+
+    // Global Escape key closes viewer or modal immediately
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        if (!dom.modalRoot.classList.contains("hidden")) {
+          closeModal();
+        } else if (!dom.viewerRoot.classList.contains("hidden")) {
+          closeViewer();
+        }
+      }
+    });
+
+    onAuthStateChanged(
+      auth,
+      async (user) => {
+        state.user = user || null;
+        if (!user) {
+          closeViewer();
+          closeModal();
+          state.courses = [];
+          state.items = [];
+          state.selectedCourseId = null;
+          state.coursesQuery = "";
+          state.itemsQuery = "";
+          state.dataLoaded = false;
+          state.loadError = "";
+          dom.coursesContent.replaceChildren();
+          dom.courseHeroSlot.replaceChildren();
+          dom.sectionTabsSlot.replaceChildren();
+          dom.sectionPanelSlot.replaceChildren();
+          dom.coursesAdminBarSlot.replaceChildren();
+          dom.headerAdminSlot.replaceChildren();
+          dom.toastContainer.replaceChildren();
+          writeRouteToHash(null, "lectures", true);
+          renderApp();
+          return;
+        }
+
+        // Student/Admin always starts cleanly on Courses unless a valid course hash was opened
+        const route = readRouteFromHash();
+        state.selectedCourseId = route.courseId;
+        state.activeSection = route.section;
+        await loadPlatformData(true);
+      },
+      (authErr) => {
+        console.error("Auth state listener error:", authErr);
+        dom.loadingView.classList.add("hidden");
+        dom.authView.classList.remove("hidden");
+        setAuthStatus(formatAuthError(authErr), "err");
+      }
+    );
+
+    /* ============================================================
+       14. PWA Service Worker & Install Prompt
+       ============================================================ */
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (ev) => {
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      dom.installPwaBtn.classList.remove("hidden");
+    });
+
+    dom.installPwaBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } finally {
+        deferredInstallPrompt = null;
+        dom.installPwaBtn.classList.add("hidden");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      dom.installPwaBtn.classList.add("hidden");
+      showToast("تم تثبيت تطبيق Adel Draz Hub بنجاح.", "ok");
+    });
+
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((err) => {
+          console.warn("Service worker registration skipped:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
